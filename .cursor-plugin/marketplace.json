@@ -1,24 +1,24 @@
 {
-  "name": "tadween-agent",
+  "name": "tidlly-agent",
   "owner": {
     "name": "Xerk LLC",
-    "url": "https://tadween.app"
+    "url": "https://tidlly.com"
   },
   "metadata": {
-    "description": "Tadween social media automation for AI agents — schedule and publish posts across 28+ platforms"
+    "description": "Tidlly social media automation for AI agents. Schedule and publish posts across 28+ platforms."
   },
   "plugins": [
     {
-      "name": "tadween",
+      "name": "tidlly",
       "source": "./",
       "version": "1.0.0",
       "description": "Social media automation CLI and MCP server for scheduling posts, managing integrations, uploading media, and tracking analytics across 28+ platforms including X, LinkedIn, LinkedIn Pages, Instagram, Facebook, Threads, YouTube, TikTok, Reddit, Pinterest, Bluesky, Mastodon, Google My Business, Discord, Slack, Telegram, Twitch, Kick, Lemmy, Farcaster, Nostr, VK, MeWe, Tumblr, Skool, Whop, Moltbook, Dribbble, Medium, Dev.to, Hashnode, WordPress, and ListMonk",
       "author": {
         "name": "Xerk LLC",
-        "url": "https://tadween.app"
+        "url": "https://tidlly.com"
       },
-      "homepage": "https://tadween.app",
-      "repository": "https://github.com/xerk/tadween-agent",
+      "homepage": "https://tidlly.com",
+      "repository": "https://github.com/tidlly/tidlly-agent",
       "license": "AGPL-3.0",
       "logo": "assets/logo.svg",
       "category": "productivity",
@@ -30,7 +30,7 @@
         "ai-agent"
       ],
       "keywords": [
-        "tadween",
+        "tidlly",
         "social-media",
         "scheduling",
         "automation",
@@ -43,7 +43,7 @@
         "reddit"
       ],
       "skills": [
-        "./skills/tadween"
+        "./skills/tidlly"
       ]
     }
   ]

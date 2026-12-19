@@ -1,19 +1,19 @@
 # Supported File Types for Upload
 
-The Tadween CLI now correctly detects and uploads various media types.
+The Tidlly CLI now correctly detects and uploads various media types.
 
 ## How It Works
 
 The CLI automatically detects the MIME type based on the file extension:
 
 ```bash
-tadween upload video.mp4
+tidlly upload video.mp4
 # ✅ Detected as: video/mp4
 
-tadween upload image.png
+tidlly upload image.png
 # ✅ Detected as: image/png
 
-tadween upload audio.mp3
+tidlly upload audio.mp3
 # ✅ Detected as: audio/mpeg
 ```
 
@@ -29,10 +29,10 @@ tadween upload audio.mp3
 
 **Examples:**
 ```bash
-tadween upload photo.jpg
-tadween upload logo.png
-tadween upload animation.gif
-tadween upload icon.svg
+tidlly upload photo.jpg
+tidlly upload logo.png
+tidlly upload animation.gif
+tidlly upload icon.svg
 ```
 
 ### Videos
@@ -43,10 +43,10 @@ tadween upload icon.svg
 
 **Examples:**
 ```bash
-tadween upload video.mp4
-tadween upload clip.mov
-tadween upload recording.webm
-tadween upload movie.mkv
+tidlly upload video.mp4
+tidlly upload clip.mov
+tidlly upload recording.webm
+tidlly upload movie.mkv
 ```
 
 ### Audio
@@ -62,9 +62,9 @@ tadween upload movie.mkv
 
 **Examples:**
 ```bash
-tadween upload podcast.mp3
-tadween upload song.wav
-tadween upload audio.ogg
+tidlly upload podcast.mp3
+tidlly upload song.wav
+tidlly upload audio.ogg
 ```
 
 ### Documents
@@ -77,8 +77,8 @@ tadween upload audio.ogg
 
 **Examples:**
 ```bash
-tadween upload document.pdf
-tadween upload report.docx
+tidlly upload document.pdf
+tidlly upload report.docx
 ```
 
 ### Other Files
@@ -92,30 +92,30 @@ For file types not listed above, the CLI uses:
 ### Upload an Image
 
 ```bash
-tadween upload ./images/photo.jpg
+tidlly upload ./images/photo.jpg
 ```
 
 Response:
 ```json
 {
   "id": "upload-123",
-  "path": "https://studio.tadween.app/uploads/photo.jpg",
-  "url": "https://studio.tadween.app/uploads/photo.jpg"
+  "path": "https://app.tidlly.com/uploads/photo.jpg",
+  "url": "https://app.tidlly.com/uploads/photo.jpg"
 }
 ```
 
 ### Upload a Video (MP4)
 
 ```bash
-tadween upload ./videos/promo.mp4
+tidlly upload ./videos/promo.mp4
 ```
 
 Response:
 ```json
 {
   "id": "upload-456",
-  "path": "https://studio.tadween.app/uploads/promo.mp4",
-  "url": "https://studio.tadween.app/uploads/promo.mp4"
+  "path": "https://app.tidlly.com/uploads/promo.mp4",
+  "url": "https://app.tidlly.com/uploads/promo.mp4"
 }
 ```
 
@@ -123,14 +123,14 @@ Response:
 
 ```bash
 # 1. Upload the file
-RESULT=$(tadween upload video.mp4)
+RESULT=$(tidlly upload video.mp4)
 echo $RESULT
 
 # 2. Extract the path (you'll need jq or similar)
 PATH=$(echo $RESULT | jq -r '.path')
 
 # 3. Use in a post
-tadween posts:create \
+tidlly posts:create \
   -c "Check out my video!" \
   -m "$PATH" \
   -i "tiktok-123"
@@ -140,13 +140,13 @@ tadween posts:create \
 
 ```bash
 # Upload images
-tadween upload image1.jpg
-tadween upload image2.png
-tadween upload image3.gif
+tidlly upload image1.jpg
+tidlly upload image2.png
+tidlly upload image3.gif
 
 # Upload videos
-tadween upload video1.mp4
-tadween upload video2.mov
+tidlly upload video1.mp4
+tidlly upload video2.mov
 ```
 
 ## What Changed (Fix)
@@ -154,7 +154,7 @@ tadween upload video2.mov
 ### Before (❌ Bug)
 
 ```bash
-tadween upload video.mp4
+tidlly upload video.mp4
 # ❌ Was detected as: image/jpeg (WRONG!)
 ```
 
@@ -163,13 +163,13 @@ The problem: The CLI defaulted to `image/jpeg` for any unknown file type.
 ### After (✅ Fixed)
 
 ```bash
-tadween upload video.mp4
+tidlly upload video.mp4
 # ✅ Correctly detected as: video/mp4
 
-tadween upload audio.mp3
+tidlly upload audio.mp3
 # ✅ Correctly detected as: audio/mpeg
 
-tadween upload document.pdf
+tidlly upload document.pdf
 # ✅ Correctly detected as: application/pdf
 ```
 
@@ -211,7 +211,7 @@ Some platforms may not accept certain file types. Check the platform's documenta
 ffmpeg -i video.avi video.mp4
 
 # Then upload
-tadween upload video.mp4
+tidlly upload video.mp4
 ```
 
 ### File Size Limits
@@ -230,26 +230,26 @@ If you renamed a file with the wrong extension:
 ```bash
 # ❌ Wrong: PNG file renamed to .jpg
 mv image.png image.jpg
-tadween upload image.jpg  # Might fail
+tidlly upload image.jpg  # Might fail
 
 # ✅ Correct: Keep original extension
-tadween upload image.png
+tidlly upload image.png
 ```
 
 ## Testing File Upload
 
 ```bash
 # Set API key
-export TADWEEN_API_KEY=your_key
+export TIDLLY_API_KEY=your_key
 
 # Test image upload
-tadween upload test-image.jpg
+tidlly upload test-image.jpg
 
 # Test video upload
-tadween upload test-video.mp4
+tidlly upload test-video.mp4
 
 # Test audio upload
-tadween upload test-audio.mp3
+tidlly upload test-audio.mp3
 ```
 
 ## Error Messages
@@ -278,7 +278,7 @@ chmod 644 your-file.mp4
 
 **Solution:** Set your API key:
 ```bash
-export TADWEEN_API_KEY=your_key
+export TIDLLY_API_KEY=your_key
 ```
 
 ## Summary

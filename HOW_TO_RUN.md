@@ -1,4 +1,4 @@
-# How to Run the Tadween CLI
+# How to Run the Tidlly CLI
 
 There are several ways to run the CLI, depending on your needs.
 
@@ -14,13 +14,13 @@ node apps/cli/dist/index.js --help
 ./apps/cli/dist/index.js --help
 
 # Example command
-export TADWEEN_API_KEY=your_key
+export TIDLLY_API_KEY=your_key
 node apps/cli/dist/index.js posts:list
 ```
 
 ## Option 2: Link Globally (Recommended for Development) 🔗
 
-This creates a global `tadween` command you can use anywhere:
+This creates a global `tidlly` command you can use anywhere:
 
 ```bash
 # From the monorepo root
@@ -28,23 +28,23 @@ cd apps/cli
 pnpm link --global
 
 # Now you can use it anywhere!
-tadween --help
-tadween posts:list
-tadween posts:create -c "Hello!" -i "twitter-123"
+tidlly --help
+tidlly posts:list
+tidlly posts:create -c "Hello!" -i "twitter-123"
 
 # To unlink later
 pnpm unlink --global
 ```
 
-**After linking, you can use `tadween` from any directory!**
+**After linking, you can use `tidlly` from any directory!**
 
 ## Option 3: Use pnpm Filter (From Root) 📦
 
 ```bash
 # From the monorepo root
-pnpm --filter tadween start -- --help
-pnpm --filter tadween start -- posts:list
-pnpm --filter tadween start -- posts:create -c "Hello" -i "twitter-123"
+pnpm --filter tidlly start -- --help
+pnpm --filter tidlly start -- posts:list
+pnpm --filter tidlly start -- posts:create -c "Hello" -i "twitter-123"
 ```
 
 ## Option 4: Use npm/npx (After Publishing) 🌐
@@ -53,11 +53,11 @@ Once published to npm:
 
 ```bash
 # Install globally
-npm install -g tadween
+npm install -g tidlly
 
 # Or use with npx (no install)
-npx tadween --help
-npx tadween posts:list
+npx tidlly --help
+npx tidlly posts:list
 ```
 
 ## Quick Setup Guide
@@ -72,10 +72,10 @@ pnpm run build:cli
 ### Step 2: Set Your API Key
 
 ```bash
-export TADWEEN_API_KEY=your_api_key_here
+export TIDLLY_API_KEY=your_api_key_here
 
 # To make it permanent, add to your shell profile:
-echo 'export TADWEEN_API_KEY=your_api_key' >> ~/.bashrc
+echo 'export TIDLLY_API_KEY=your_api_key' >> ~/.bashrc
 # or ~/.zshrc if you use zsh
 ```
 
@@ -90,18 +90,18 @@ node apps/cli/dist/index.js --help
 ```bash
 cd apps/cli
 pnpm link --global
-tadween --help
+tidlly --help
 ```
 
 ## Troubleshooting
 
-### "Command not found: tadween"
+### "Command not found: tidlly"
 
 If you linked globally but still get this error:
 
 ```bash
 # Check if it's linked
-which tadween
+which tidlly
 
 # If not found, try linking again
 cd apps/cli
@@ -111,13 +111,13 @@ pnpm link --global
 echo $PATH
 ```
 
-### "TADWEEN_API_KEY is not set"
+### "TIDLLY_API_KEY is not set"
 
 ```bash
-export TADWEEN_API_KEY=your_key
+export TIDLLY_API_KEY=your_key
 
 # Verify it's set
-echo $TADWEEN_API_KEY
+echo $TIDLLY_API_KEY
 ```
 
 ### Permission Denied
@@ -147,20 +147,20 @@ If you linked globally, the changes will be reflected immediately (no need to re
 ### Test Help Command
 
 ```bash
-tadween --help
-tadween posts:create --help
+tidlly --help
+tidlly posts:create --help
 ```
 
 ### Test with Sample Command (requires API key)
 
 ```bash
-export TADWEEN_API_KEY=your_key
+export TIDLLY_API_KEY=your_key
 
 # List integrations
-tadween integrations:list
+tidlly integrations:list
 
 # Create a test post
-tadween posts:create \
+tidlly posts:create \
   -c "Test post from CLI" \
   -i "your-integration-id"
 ```
@@ -181,7 +181,7 @@ pnpm run build:cli
 
 ```bash
 # If linked globally
-tadween --help
+tidlly --help
 
 # Or direct execution
 node apps/cli/dist/index.js --help
@@ -194,35 +194,35 @@ node apps/cli/dist/index.js --help
 pnpm run dev
 
 # In another terminal, test your changes
-tadween --help
+tidlly --help
 ```
 
 ## Environment Variables
 
 ### Required
 
-- `TADWEEN_API_KEY` - Your Tadween API key (required for all operations)
+- `TIDLLY_API_KEY` - Your Tidlly API key (required for all operations)
 
 ### Optional
 
-- `TADWEEN_API_URL` - Custom API endpoint (default: `https://studio.tadween.app/api`)
+- `TIDLLY_API_URL` - Custom API endpoint (default: `https://app.tidlly.com/api`)
 
 ### Setting Environment Variables
 
 **Temporary (current session):**
 ```bash
-export TADWEEN_API_KEY=your_key
-export TADWEEN_API_URL=https://custom-api.com
+export TIDLLY_API_KEY=your_key
+export TIDLLY_API_URL=https://custom-api.com
 ```
 
 **Permanent (add to shell profile):**
 ```bash
 # For bash
-echo 'export TADWEEN_API_KEY=your_key' >> ~/.bashrc
+echo 'export TIDLLY_API_KEY=your_key' >> ~/.bashrc
 source ~/.bashrc
 
 # For zsh
-echo 'export TADWEEN_API_KEY=your_key' >> ~/.zshrc
+echo 'export TIDLLY_API_KEY=your_key' >> ~/.zshrc
 source ~/.zshrc
 ```
 
@@ -232,7 +232,7 @@ Create a convenient alias:
 
 ```bash
 # Add to ~/.bashrc or ~/.zshrc
-alias pz='tadween'
+alias pz='tidlly'
 
 # Now you can use
 pz posts:list
@@ -256,11 +256,11 @@ pnpm run publish
 
 ```bash
 # Global install
-npm install -g tadween
+npm install -g tidlly
 
 # Project-specific
-npm install tadween
-npx tadween --help
+npm install tidlly
+npx tidlly --help
 ```
 
 ## Summary of Methods
@@ -269,10 +269,10 @@ npx tadween --help
 |--------|---------|----------|
 | **Direct Node** | `node apps/cli/dist/index.js` | Quick testing, no installation |
 | **Direct Execution** | `./apps/cli/dist/index.js` | Same as above, slightly shorter |
-| **Global Link** | `tadween` (after `pnpm link --global`) | **Recommended** for development |
-| **pnpm Filter** | `pnpm --filter tadween start --` | From monorepo root |
-| **npm Global** | `tadween` (after `npm i -g tadween`) | After publishing to npm |
-| **npx** | `npx tadween` | One-off usage without installing |
+| **Global Link** | `tidlly` (after `pnpm link --global`) | **Recommended** for development |
+| **pnpm Filter** | `pnpm --filter tidlly start --` | From monorepo root |
+| **npm Global** | `tidlly` (after `npm i -g tidlly`) | After publishing to npm |
+| **npx** | `npx tidlly` | One-off usage without installing |
 
 ## Recommended Setup
 
@@ -287,14 +287,14 @@ cd apps/cli
 pnpm link --global
 
 # 3. Set API key
-export TADWEEN_API_KEY=your_key
+export TIDLLY_API_KEY=your_key
 
 # 4. Test
-tadween --help
-tadween integrations:list
+tidlly --help
+tidlly integrations:list
 
 # 5. Start using!
-tadween posts:create -c "My first post" -i "twitter-123"
+tidlly posts:create -c "My first post" -i "twitter-123"
 ```
 
-Now you can use `tadween` from anywhere! 🚀
+Now you can use `tidlly` from anywhere! 🚀

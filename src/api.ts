@@ -11,7 +11,7 @@ export class PostizAPI {
 
   constructor(config: PostizConfig) {
     this.apiKey = config.apiKey;
-    this.apiUrl = config.apiUrl || 'https://studio.tadween.app/api';
+    this.apiUrl = config.apiUrl || 'https://app.tidlly.com/api';
   }
 
   private async request(endpoint: string, options: any = {}) {

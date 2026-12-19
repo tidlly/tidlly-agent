@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Tadween is now Tidlly, and everything carries the new name. None of the old packages were published to npm.
+  - npm packages: `tidlly` (was `tadween`) and `dsh-tidlly` (was `dsh-tadween`, now in `plugins/dsh-tidlly`).
+  - Command: `tidlly`. Environment variables: `TIDLLY_API_KEY`, `TIDLLY_API_URL`, `TIDLLY_AUTH_SERVER`.
+  - Credentials: `~/.tidlly/credentials.json`.
+  - Skill, plugin and MCP server name: `tidlly`, so tools are `mcp__tidlly__*`. The Claude Code install is `tidlly@tidlly-agent`.
+  - DeepSeek Harness bundle: patch file `tidlly.cordis.yml` with rows `tidlly` and `mcp-tidlly`.
+- Defaults point to the new hosts: API `https://app.tidlly.com/api`, MCP `https://app.tidlly.com`, `auth:login` server `https://cli-auth.tidlly.com`.
+- Links point to https://tidlly.com, https://app.tidlly.com and https://github.com/tidlly/tidlly-agent. The logo is the Tidlly mark.
+
+### Compatibility
+
+- The CLI, the auth server and `dsh-tidlly` still read the old `TADWEEN_*` variables when the `TIDLLY_*` ones are not set.
+- The CLI reads `~/.tadween/credentials.json` when `~/.tidlly/credentials.json` does not exist, and `auth:logout` removes both.
+
 ## [1.0.0] - 2026-10-13
 
 First release as `tadween`, based on the Postiz CLI 2.0.20 ([gitroomhq/postiz-agent](https://github.com/gitroomhq/postiz-agent), AGPL-3.0).

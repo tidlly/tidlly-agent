@@ -36,7 +36,7 @@ These use `EmptySettings` (no special configuration needed):
 ### Method 1: Command Line
 
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "Content" \
   -p <provider-type> \
   --settings '<json-settings>' \
@@ -63,7 +63,7 @@ tadween posts:create \
 ### Reddit Post
 
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "Check out this project!" \
   -p reddit \
   --settings '{
@@ -83,7 +83,7 @@ tadween posts:create \
 ### YouTube Video
 
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "Full video description..." \
   -p youtube \
   --settings '{
@@ -100,7 +100,7 @@ tadween posts:create \
 ### Twitter/X with Reply Controls
 
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "Important announcement!" \
   -p x \
   --settings '{
@@ -112,7 +112,7 @@ tadween posts:create \
 ### LinkedIn Carousel
 
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "Product showcase" \
   -m "img1.jpg,img2.jpg,img3.jpg" \
   -p linkedin \
@@ -126,7 +126,7 @@ tadween posts:create \
 ### Instagram Story
 
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "Story content" \
   -m "story-image.jpg" \
   -p instagram \
@@ -139,7 +139,7 @@ tadween posts:create \
 ### TikTok Video
 
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "TikTok description #fyp" \
   -m "video.mp4" \
   -p tiktok \
@@ -167,7 +167,7 @@ We've created example JSON files for you:
 ## Finding Provider Types
 
 ```bash
-tadween integrations:list
+tidlly integrations:list
 ```
 
 Look at the `provider` field - this is your provider type!

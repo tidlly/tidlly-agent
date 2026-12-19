@@ -1,8 +1,8 @@
-# Tadween CLI - Project Structure
+# Tidlly CLI - Project Structure
 
 ## Overview
 
-The Tadween CLI is a complete command-line interface package for interacting with the Tadween social media scheduling API. It's designed for developers and AI agents to automate social media posting.
+The Tidlly CLI is a complete command-line interface package for interacting with the Tidlly social media scheduling API. It's designed for developers and AI agents to automate social media posting.
 
 ## Directory Structure
 
@@ -10,7 +10,7 @@ The Tadween CLI is a complete command-line interface package for interacting wit
 apps/cli/
 ├── src/                          # Source code
 │   ├── index.ts                  # Main CLI entry point
-│   ├── api.ts                    # API client for Tadween API
+│   ├── api.ts                    # API client for Tidlly API
 │   ├── config.ts                 # Configuration and environment handling
 │   └── commands/                 # Command implementations
 │       ├── posts.ts              # Posts management commands
@@ -50,7 +50,7 @@ apps/cli/
 
 #### `src/api.ts`
 - API client class `PostizAPI`
-- Handles all HTTP requests to the Tadween API
+- Handles all HTTP requests to the Tidlly API
 - Methods for:
   - Creating posts
   - Listing posts
@@ -77,14 +77,14 @@ apps/cli/
 
 #### `src/commands/upload.ts`
 - Media upload functionality
-- `uploadFile()` - Upload images to Tadween
+- `uploadFile()` - Upload images to Tidlly
 
 ### Configuration Files
 
 #### `package.json`
-- Package name: `tadween`
+- Package name: `tidlly`
 - Version: `1.0.0`
-- Executable bin: `tadween` → `dist/index.js`
+- Executable bin: `tidlly` → `dist/index.js`
 - Scripts: `dev`, `build`, `start`, `publish`
 - Repository and metadata information
 
@@ -213,8 +213,8 @@ Output to console
 
 | Variable | Required | Default | Usage |
 |----------|----------|---------|-------|
-| `TADWEEN_API_KEY` | ✅ Yes | - | Authentication token |
-| `TADWEEN_API_URL` | ❌ No | `https://studio.tadween.app/api` | Custom API endpoint |
+| `TIDLLY_API_KEY` | ✅ Yes | - | Authentication token |
+| `TIDLLY_API_URL` | ❌ No | `https://app.tidlly.com/api` | Custom API endpoint |
 
 ## Dependencies
 
@@ -245,7 +245,7 @@ Output to console
    - Uses shared dependencies from root
    - No duplicate packages
 
-### With Tadween API
+### With Tidlly API
 
 1. **Endpoints Used**
    - `POST /public/v1/posts` - Create post
@@ -295,7 +295,7 @@ node dist/index.js --help
 node dist/index.js posts:list
 
 # Test with API key (requires valid key)
-TADWEEN_API_KEY=test node dist/index.js integrations:list
+TIDLLY_API_KEY=test node dist/index.js integrations:list
 ```
 
 ### Automated Testing (Future)
@@ -313,7 +313,7 @@ TADWEEN_API_KEY=test node dist/index.js integrations:list
 
 2. **Features**
    - Interactive mode
-   - Config file support (~/.tadweenrc)
+   - Config file support (~/.tidllyrc)
    - Output formatting (JSON, table, CSV)
    - Verbose/debug mode
    - Batch operations from file
@@ -326,6 +326,6 @@ TADWEEN_API_KEY=test node dist/index.js integrations:list
 
 ## Support
 
-- **Issues:** https://github.com/xerk/tadween/issues
+- **Issues:** https://github.com/tidlly/tidlly/issues
 - **Docs:** See README.md, SKILL.md, QUICK_START.md
-- **Website:** https://tadween.app
+- **Website:** https://tidlly.com

@@ -1,9 +1,9 @@
 name: Publish to npm
 
-# Publishes the `tadween` CLI (repo root) or the `dsh-tadween` bundle
-# (plugins/dsh-tadween) to npm with provenance.
+# Publishes the `tidlly` CLI (repo root) or the `dsh-tidlly` bundle
+# (plugins/dsh-tidlly) to npm with provenance.
 #
-#   - Push a tag `v1.0.1` to publish the CLI, `dsh-v1.0.1` to publish dsh-tadween.
+#   - Push a tag `v1.0.1` to publish the CLI, `dsh-v1.0.1` to publish dsh-tidlly.
 #     The tag must match the `version` in that package's package.json.
 #   - Or run it by hand from the Actions tab (workflow_dispatch). `dry_run`
 #     runs `npm publish --dry-run` and prints the tarball without publishing.
@@ -22,9 +22,9 @@ on:
         description: Package to publish
         type: choice
         options:
-          - tadween
-          - dsh-tadween
-        default: tadween
+          - tidlly
+          - dsh-tidlly
+        default: tidlly
       dry_run:
         description: Dry run (no publish)
         type: boolean
@@ -45,13 +45,13 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             case "${GITHUB_REF_NAME}" in
-              dsh-v*) echo "dir=plugins/dsh-tadween" >> "$GITHUB_OUTPUT"; echo "version=${GITHUB_REF_NAME#dsh-v}" >> "$GITHUB_OUTPUT" ;;
+              dsh-v*) echo "dir=plugins/dsh-tidlly" >> "$GITHUB_OUTPUT"; echo "version=${GITHUB_REF_NAME#dsh-v}" >> "$GITHUB_OUTPUT" ;;
               v*)     echo "dir=." >> "$GITHUB_OUTPUT"; echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT" ;;
             esac
             echo "dry_run=false" >> "$GITHUB_OUTPUT"
           else
-            if [ "${{ inputs.package }}" = "dsh-tadween" ]; then
-              echo "dir=plugins/dsh-tadween" >> "$GITHUB_OUTPUT"
+            if [ "${{ inputs.package }}" = "dsh-tidlly" ]; then
+              echo "dir=plugins/dsh-tidlly" >> "$GITHUB_OUTPUT"
             else
               echo "dir=." >> "$GITHUB_OUTPUT"
             fi
@@ -85,9 +85,9 @@ jobs:
           pnpm run build
           node dist/index.js --help > /dev/null
 
-      - name: Test dsh-tadween
-        if: steps.pkg.outputs.dir == 'plugins/dsh-tadween'
-        working-directory: plugins/dsh-tadween
+      - name: Test dsh-tidlly
+        if: steps.pkg.outputs.dir == 'plugins/dsh-tidlly'
+        working-directory: plugins/dsh-tidlly
         run: |
           pnpm install --no-frozen-lockfile
           pnpm test

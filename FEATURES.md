@@ -1,10 +1,10 @@
-# Tadween CLI - Feature Summary
+# Tidlly CLI - Feature Summary
 
 ## ✅ Complete Feature Set
 
 ### Posts with Comments and Media - FULLY SUPPORTED
 
-The Tadween CLI **fully supports** the complete API structure including:
+The Tidlly CLI **fully supports** the complete API structure including:
 
 #### ✅ Posts with Comments
 - Main post content
@@ -39,13 +39,13 @@ For quick, simple posts:
 
 ```bash
 # Single post
-tadween posts:create -c "Hello!" -i "twitter-123"
+tidlly posts:create -c "Hello!" -i "twitter-123"
 
 # With multiple images
-tadween posts:create -c "Post" --image "img1.jpg,img2.jpg,img3.jpg" -i "twitter-123"
+tidlly posts:create -c "Post" --image "img1.jpg,img2.jpg,img3.jpg" -i "twitter-123"
 
 # With comments (no custom media per comment)
-tadween posts:create -c "Main" --comments "Comment 1;Comment 2" -i "twitter-123"
+tidlly posts:create -c "Main" --comments "Comment 1;Comment 2" -i "twitter-123"
 ```
 
 **Limitations of Simple Mode:**
@@ -58,7 +58,7 @@ tadween posts:create -c "Main" --comments "Comment 1;Comment 2" -i "twitter-123"
 For complex posts with comments that have their own media:
 
 ```bash
-tadween posts:create --json complex-post.json
+tidlly posts:create --json complex-post.json
 ```
 
 **Capabilities:**
@@ -283,6 +283,6 @@ tadween posts:create --json complex-post.json
 - ✅ Each post can have multiple images
 - ✅ Use JSON files for full control
 - ✅ See examples/ directory for working templates
-- ✅ Fully compatible with the Tadween API structure
+- ✅ Fully compatible with the Tidlly API structure
 
-The CLI supports the **complete Tadween API** including all advanced features!
+The CLI supports the **complete Tidlly API** including all advanced features!

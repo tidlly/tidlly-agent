@@ -1,7 +1,7 @@
 name: Sync plugin skill on release
 
-# Regenerates skills/tadween/SKILL.md from the root SKILL.md whenever a GitHub
-# release is published, and commits it to the tadween branch so the Claude Code / Cursor
+# Regenerates skills/tidlly/SKILL.md from the root SKILL.md whenever a GitHub
+# release is published, and commits it to the main branch so the Claude Code / Cursor
 # plugin manifests always point at an up-to-date, real (non-symlink) file.
 
 on:
@@ -18,21 +18,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: tadween
+          ref: main
 
       - name: Copy SKILL.md into the plugin skill directory
         run: |
-          mkdir -p skills/tadween
-          cp SKILL.md skills/tadween/SKILL.md
+          mkdir -p skills/tidlly
+          cp SKILL.md skills/tidlly/SKILL.md
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet -- skills/tadween/SKILL.md; then
-            echo "skills/tadween/SKILL.md already up to date"
+          if git diff --quiet -- skills/tidlly/SKILL.md; then
+            echo "skills/tidlly/SKILL.md already up to date"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add skills/tadween/SKILL.md
+          git add skills/tidlly/SKILL.md
           git commit -m "chore: sync plugin skill for ${{ github.event.release.tag_name || 'manual run' }}"
-          git push origin tadween
+          git push origin main

@@ -1,14 +1,14 @@
-# Tadween CLI - Creation Summary
+# Tidlly CLI - Creation Summary
 
 ## ✅ What Was Created
 
-A complete, production-ready CLI package for the Tadween API has been successfully created at `apps/cli/`.
+A complete, production-ready CLI package for the Tidlly API has been successfully created at `apps/cli/`.
 
 ### Package Details
 
-- **Package Name:** `tadween`
+- **Package Name:** `tidlly`
 - **Version:** 1.0.0
-- **Executable:** `tadween` command
+- **Executable:** `tidlly` command
 - **Lines of Code:** 359 lines
 - **Build Size:** ~491KB (compressed)
 - **License:** AGPL-3.0
@@ -19,7 +19,7 @@ A complete, production-ready CLI package for the Tadween API has been successful
 apps/cli/
 ├── src/                          # Source code (359 lines)
 │   ├── index.ts                  # CLI entry point with yargs
-│   ├── api.ts                    # Tadween API client
+│   ├── api.ts                    # Tidlly API client
 │   ├── config.ts                 # Environment configuration
 │   └── commands/
 │       ├── posts.ts              # Post management
@@ -73,8 +73,8 @@ apps/cli/
 
 ### Technical Features
 
-- ✅ Environment variable configuration (TADWEEN_API_KEY)
-- ✅ Custom API URL support (TADWEEN_API_URL)
+- ✅ Environment variable configuration (TIDLLY_API_KEY)
+- ✅ Custom API URL support (TIDLLY_API_URL)
 - ✅ Comprehensive error handling
 - ✅ User-friendly error messages with emojis
 - ✅ JSON output for programmatic parsing
@@ -142,24 +142,24 @@ apps/cli/
 
 ```bash
 # Set API key
-export TADWEEN_API_KEY=your_api_key
+export TIDLLY_API_KEY=your_api_key
 
 # Create a post
-tadween posts:create -c "Hello World!" -i "twitter-123"
+tidlly posts:create -c "Hello World!" -i "twitter-123"
 
 # List posts
-tadween posts:list
+tidlly posts:list
 
 # Upload media
-tadween upload ./image.png
+tidlly upload ./image.png
 ```
 
 ### AI Agent Usage
 
 ```bash
 # Post to social media
-export TADWEEN_API_KEY="your_key"
-tadween posts:create -c "Your content here"
+export TIDLLY_API_KEY="your_key"
+tidlly posts:create -c "Your content here"
 ```
 
 ## ✨ Example Files
@@ -186,18 +186,18 @@ tadween posts:create -c "Your content here"
 
 ```
 ✅ pnpm run build:cli - SUCCESS
-✅ tadween --help - SUCCESS
-✅ tadween --version - SUCCESS
-✅ tadween posts:create --help - SUCCESS
+✅ tidlly --help - SUCCESS
+✅ tidlly --version - SUCCESS
+✅ tidlly posts:create --help - SUCCESS
 ✅ Error without API key - WORKS AS EXPECTED
 ```
 
 ## 📋 Checklist
 
 - ✅ CLI package created in apps/cli
-- ✅ Package name is "tadween"
-- ✅ Uses TADWEEN_API_KEY environment variable
-- ✅ Integrates with Tadween public API
+- ✅ Package name is "tidlly"
+- ✅ Uses TIDLLY_API_KEY environment variable
+- ✅ Integrates with Tidlly public API
 - ✅ Built for AI agent usage
 - ✅ SKILL.md created with comprehensive guide
 - ✅ README.md with full documentation
@@ -224,7 +224,7 @@ cd apps/cli
 pnpm link --global
 
 # Use anywhere
-tadween --help
+tidlly --help
 ```
 
 ### To Publish to npm
@@ -240,8 +240,8 @@ pnpm run publish
 
 ### To Use in AI Agents
 
-1. Install: `npm install -g tadween`
-2. Set API key: `export TADWEEN_API_KEY=your_key`
+1. Install: `npm install -g tidlly`
+2. Set API key: `export TIDLLY_API_KEY=your_key`
 3. Use commands programmatically
 4. Parse JSON output
 5. See SKILL.md for patterns
@@ -259,7 +259,7 @@ pnpm run publish
 
 ## 🎉 Summary
 
-A complete, production-ready CLI tool for Tadween has been created with:
+A complete, production-ready CLI tool for Tidlly has been created with:
 
 - ✅ All requested features implemented
 - ✅ Comprehensive documentation for users and AI agents

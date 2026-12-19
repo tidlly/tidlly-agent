@@ -9,7 +9,7 @@ import { authLogin, authLogout, authStatus } from './commands/auth';
 import type { Argv } from 'yargs';
 
 yargs(hideBin(process.argv))
-  .scriptName('tadween')
+  .scriptName('tidlly')
   .usage('$0 <command> [options]')
   .command(
     'posts:create',
@@ -484,7 +484,7 @@ yargs(hideBin(process.argv))
     (yargs: Argv) => {
       return yargs
         .option('auth-server', {
-          describe: 'Auth server URL (default: https://cli-auth.tadween.app)',
+          describe: 'Auth server URL (default: https://cli-auth.tidlly.com)',
           type: 'string',
         })
         .example(
@@ -512,6 +512,6 @@ yargs(hideBin(process.argv))
   .version()
   .alias('v', 'version')
   .epilogue(
-    'For more information, visit: https://tadween.app\n\nAuthentication:\n  OAuth2: tadween auth:login\n  API Key: export TADWEEN_API_KEY=your_api_key'
+    'For more information, visit: https://tidlly.com\n\nAuthentication:\n  OAuth2: tidlly auth:login\n  API Key: export TIDLLY_API_KEY=your_api_key'
   )
   .parse();

@@ -10,39 +10,51 @@ import { SKILL_CONTENT, SKILL_NAME } from '../lib/skill.js'
 const here = dirname(fileURLToPath(import.meta.url))
 
 test('named exports only, with a stable plugin name', () => {
-  assert.equal(plugin.name, 'dsh-tadween')
+  assert.equal(plugin.name, 'dsh-tidlly')
   assert.equal(typeof plugin.apply, 'function')
   assert.equal('default' in plugin, false)
 })
 
 test('resolveConnection reads the key from the configured env var', () => {
   const conn = plugin.resolveConnection(
-    { apiKeyEnv: 'TADWEEN_API_KEY', apiKey: '', baseUrl: 'https://studio.tadween.app' },
-    { TADWEEN_API_KEY: 'abc123' },
+    { apiKeyEnv: 'TIDLLY_API_KEY', apiKey: '', baseUrl: 'https://app.tidlly.com' },
+    { TIDLLY_API_KEY: 'abc123' },
   )
-  assert.equal(conn.url, 'https://studio.tadween.app/mcp')
+  assert.equal(conn.url, 'https://app.tidlly.com/mcp')
   assert.deepEqual(conn.headers, { Authorization: 'Bearer abc123' })
   assert.equal(conn.configured, true)
-  assert.equal(conn.source, 'env.TADWEEN_API_KEY')
+  assert.equal(conn.source, 'env.TIDLLY_API_KEY')
 })
 
 test('resolveConnection prefers an inline key and normalizes self-hosted URLs', () => {
   const conn = plugin.resolveConnection(
-    { apiKeyEnv: 'TADWEEN_API_KEY', apiKey: 'inline', baseUrl: 'https://tadween.example.com/' },
-    { TADWEEN_API_KEY: 'ignored' },
+    { apiKeyEnv: 'TIDLLY_API_KEY', apiKey: 'inline', baseUrl: 'https://tidlly.example.com/' },
+    { TIDLLY_API_KEY: 'ignored' },
   )
-  assert.equal(conn.url, 'https://tadween.example.com/mcp')
+  assert.equal(conn.url, 'https://tidlly.example.com/mcp')
   assert.deepEqual(conn.headers, { Authorization: 'Bearer inline' })
   assert.equal(conn.source, 'config.apiKey')
 })
 
+test('resolveConnection falls back to TADWEEN_API_KEY when TIDLLY_API_KEY is unset', () => {
+  const conn = plugin.resolveConnection({ apiKeyEnv: 'TIDLLY_API_KEY' }, { TADWEEN_API_KEY: 'old' })
+  assert.deepEqual(conn.headers, { Authorization: 'Bearer old' })
+  assert.equal(conn.source, 'env.TADWEEN_API_KEY')
+
+  const both = plugin.resolveConnection({ apiKeyEnv: 'TIDLLY_API_KEY' }, { TIDLLY_API_KEY: 'new', TADWEEN_API_KEY: 'old' })
+  assert.equal(both.source, 'env.TIDLLY_API_KEY')
+
+  const custom = plugin.resolveConnection({ apiKeyEnv: 'MY_KEY' }, { TADWEEN_API_KEY: 'old' })
+  assert.equal(custom.configured, false)
+})
+
 test('resolveConnection reports an unconfigured key without headers', () => {
-  const conn = plugin.resolveConnection({ apiKeyEnv: 'TADWEEN_API_KEY' }, {})
+  const conn = plugin.resolveConnection({ apiKeyEnv: 'TIDLLY_API_KEY' }, {})
   assert.equal(conn.configured, false)
   assert.deepEqual(conn.headers, {})
 })
 
-test('apply provides ctx.tadween and registers the skill', () => {
+test('apply provides ctx.tidlly and registers the skill', () => {
   const provided = {}
   const registered = []
   const ctx = {
@@ -54,13 +66,13 @@ test('apply provides ctx.tadween and registers the skill', () => {
     },
   }
   plugin.apply(ctx, { apiKey: 'k' })
-  assert.equal(provided.tadween.url, 'https://studio.tadween.app/mcp')
-  assert.equal(provided.tadween.headers.Authorization, 'Bearer k')
-  assert.equal(provided.tadween.configured, true)
+  assert.equal(provided.tidlly.url, 'https://app.tidlly.com/mcp')
+  assert.equal(provided.tidlly.headers.Authorization, 'Bearer k')
+  assert.equal(provided.tidlly.configured, true)
   assert.equal(registered.length, 1)
   assert.equal(registered[0].name, SKILL_NAME)
   assert.equal(registered[0].content, SKILL_CONTENT)
-  assert.match(registered[0].content, /mcp__tadween__schedulePostTool/)
+  assert.match(registered[0].content, /mcp__tidlly__schedulePostTool/)
 })
 
 test('apply skips the skill when disabled', () => {
@@ -72,10 +84,10 @@ test('apply skips the skill when disabled', () => {
 
 test('bundle manifest points at the patch and the patch wires both rows', () => {
   const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'))
-  assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
-  const patch = readFileSync(join(here, '..', 'cordis.patch.yml'), 'utf8')
-  assert.match(patch, /name: dsh-tadween/)
+  assert.equal(pkg.dsh.bundle.patch, './tidlly.cordis.yml')
+  const patch = readFileSync(join(here, '..', 'tidlly.cordis.yml'), 'utf8')
+  assert.match(patch, /name: dsh-tidlly/)
   assert.match(patch, /name: '@deepseek-ai\/dsh-mcp-client'/)
-  assert.match(patch, /serverName: tadween/)
-  assert.match(patch, /url: !!js ctx\.tadween\.url/)
+  assert.match(patch, /serverName: tidlly/)
+  assert.match(patch, /url: !!js ctx\.tidlly\.url/)
 })

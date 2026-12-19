@@ -2,11 +2,14 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, unlinkSync, chmodSy
 import { join } from 'path';
 import { homedir } from 'os';
 import fetch from 'node-fetch';
+import { readEnv } from '../env';
 
-const CREDENTIALS_DIR = join(homedir(), '.tadween');
+const CREDENTIALS_DIR = join(homedir(), '.tidlly');
 const CREDENTIALS_FILE = join(CREDENTIALS_DIR, 'credentials.json');
+// Read (and removed on logout) when ~/.tidlly has no credentials yet.
+const LEGACY_CREDENTIALS_FILE = join(homedir(), '.tadween', 'credentials.json');
 
-const DEFAULT_AUTH_SERVER = 'https://cli-auth.tadween.app';
+const DEFAULT_AUTH_SERVER = 'https://cli-auth.tidlly.com';
 
 interface StoredCredentials {
   accessToken: string;
@@ -14,10 +17,17 @@ interface StoredCredentials {
   organizationId?: string;
 }
 
+function credentialsPath(): string {
+  return existsSync(CREDENTIALS_FILE) || !existsSync(LEGACY_CREDENTIALS_FILE)
+    ? CREDENTIALS_FILE
+    : LEGACY_CREDENTIALS_FILE;
+}
+
 export function loadCredentials(): StoredCredentials | null {
   try {
-    if (!existsSync(CREDENTIALS_FILE)) return null;
-    const data = JSON.parse(readFileSync(CREDENTIALS_FILE, 'utf-8'));
+    const file = credentialsPath();
+    if (!existsSync(file)) return null;
+    const data = JSON.parse(readFileSync(file, 'utf-8'));
     if (!data.accessToken) return null;
     return data;
   } catch {
@@ -35,8 +45,10 @@ function saveCredentials(credentials: StoredCredentials): void {
 }
 
 function deleteCredentials(): void {
-  if (existsSync(CREDENTIALS_FILE)) {
-    unlinkSync(CREDENTIALS_FILE);
+  for (const file of [CREDENTIALS_FILE, LEGACY_CREDENTIALS_FILE]) {
+    if (existsSync(file)) {
+      unlinkSync(file);
+    }
   }
 }
 
@@ -58,7 +70,7 @@ function sleep(ms: number): Promise<void> {
 }
 
 export async function authLogin(argv: any) {
-  const authServer = argv.authServer || process.env.TADWEEN_AUTH_SERVER || DEFAULT_AUTH_SERVER;
+  const authServer = argv.authServer || readEnv('AUTH_SERVER') || DEFAULT_AUTH_SERVER;
 
   console.log('🔐 Starting device authorization flow...\n');
 
@@ -122,7 +134,7 @@ export async function authLogin(argv: any) {
       if (response.ok && data.access_token) {
         saveCredentials({
           accessToken: data.access_token,
-          apiUrl: data.api_url || 'https://studio.tadween.app/api',
+          apiUrl: data.api_url || 'https://app.tidlly.com/api',
           organizationId: data.organization_id,
         });
 
@@ -168,7 +180,7 @@ export async function authLogout() {
 }
 
 export async function authStatus() {
-  const envKey = process.env.TADWEEN_API_KEY;
+  const envKey = readEnv('API_KEY');
   const creds = loadCredentials();
 
   let apiKey: string | undefined;
@@ -181,19 +193,19 @@ export async function authStatus() {
     if (creds.organizationId) {
       console.log(`🏢 Organization: ${creds.organizationId}`);
     }
-    console.log(`📁 Credentials file: ${CREDENTIALS_FILE}`);
+    console.log(`📁 Credentials file: ${credentialsPath()}`);
     apiKey = creds.accessToken;
     apiUrl = creds.apiUrl;
   } else if (envKey) {
     console.log('🔑 Authentication method: API Key (environment variable)');
     console.log(`🔑 Key: ${envKey.substring(0, 8)}...`);
     apiKey = envKey;
-    apiUrl = process.env.TADWEEN_API_URL || 'https://studio.tadween.app/api';
+    apiUrl = readEnv('API_URL') || 'https://app.tidlly.com/api';
   } else {
     console.log('❌ Not authenticated.');
     console.log('\nOptions:');
-    console.log('  1. OAuth2: tadween auth:login');
-    console.log('  2. API Key: export TADWEEN_API_KEY=your_api_key');
+    console.log('  1. OAuth2: tidlly auth:login');
+    console.log('  2. API Key: export TIDLLY_API_KEY=your_api_key');
     return;
   }
 
@@ -214,9 +226,9 @@ export async function authStatus() {
     } else if (response.status === 401 || response.status === 403) {
       console.log('❌ Credentials are expired or invalid. Please re-authenticate.');
       if (creds) {
-        console.log('   Run: tadween auth:login');
+        console.log('   Run: tidlly auth:login');
       } else {
-        console.log('   Update your TADWEEN_API_KEY environment variable.');
+        console.log('   Update your TIDLLY_API_KEY environment variable.');
       }
     } else {
       const error = await response.text();

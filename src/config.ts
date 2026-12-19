@@ -1,5 +1,6 @@
 import { PostizConfig } from './api';
 import { loadCredentials } from './commands/auth';
+import { readEnv } from './env';
 
 export function getConfig(): PostizConfig {
   // Check for stored OAuth credentials first
@@ -12,14 +13,14 @@ export function getConfig(): PostizConfig {
   }
 
   // Fall back to environment variable
-  const apiKey = process.env.TADWEEN_API_KEY;
-  const apiUrl = process.env.TADWEEN_API_URL;
+  const apiKey = readEnv('API_KEY');
+  const apiUrl = readEnv('API_URL');
 
   if (!apiKey) {
     console.error('❌ Error: No authentication found.');
     console.error('Options:');
-    console.error('  1. OAuth2: tadween auth:login --client-id <id> --client-secret <secret>');
-    console.error('  2. API Key: export TADWEEN_API_KEY=your_api_key');
+    console.error('  1. OAuth2: tidlly auth:login --client-id <id> --client-secret <secret>');
+    console.error('  2. API Key: export TIDLLY_API_KEY=your_api_key');
     process.exit(1);
   }
 
