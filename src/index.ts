@@ -512,6 +512,6 @@ yargs(hideBin(process.argv))
   .version()
   .alias('v', 'version')
   .epilogue(
-    'For more information, visit: https://tadween.app\n\nAuthentication:\n  OAuth2: tadween auth:login\n  API Key: export TADWEEN_API_KEY=your_api_key'
+    'For more information, visit: https://tidlly.com\n\nAuthentication:\n  OAuth2: tadween auth:login\n  API Key: export TADWEEN_API_KEY=your_api_key'
   )
   .parse();

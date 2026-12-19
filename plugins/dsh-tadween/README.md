@@ -3,11 +3,11 @@
 [![npm](https://img.shields.io/npm/v/dsh-tadween)](https://www.npmjs.com/package/dsh-tadween)
 
 **npm:** [`dsh-tadween`](https://www.npmjs.com/package/dsh-tadween) ·
-**source:** [xerk/tadween-agent](https://github.com/xerk/tadween-agent/tree/tadween/plugins/dsh-tadween)
+**source:** [tidlly/tidlly-agent](https://github.com/tidlly/tidlly-agent/tree/tadween/plugins/dsh-tadween)
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) plugin for
-[Tadween](https://tadween.app), the social media scheduler by Xerk LLC (based on the open-source Postiz). It connects the agent
-to the Tadween MCP server so it can list your connected channels, fetch each platform's
+[Tidlly](https://tidlly.com), the social media scheduler by Xerk LLC (based on the open-source Postiz). It connects the agent
+to the Tidlly MCP server so it can list your connected channels, fetch each platform's
 posting rules, and schedule, draft, or publish posts across 28+ platforms (X, LinkedIn,
 Instagram, Facebook, Threads, TikTok, YouTube, Reddit, Pinterest, Bluesky, Mastodon,
 Discord, Slack, Telegram, and more).
@@ -17,7 +17,7 @@ Discord, Slack, Telegram, and more).
 From the repository:
 
 ```bash
-dsh plugin --profile web add "github:xerk/tadween-agent#path:/plugins/dsh-tadween"
+dsh plugin --profile web add "github:tidlly/tidlly-agent#path:/plugins/dsh-tadween"
 ```
 
 Or from npm:
@@ -26,7 +26,7 @@ Or from npm:
 dsh plugin --profile web add dsh-tadween
 ```
 
-Then give it a Tadween API key. Copy it from **Tadween → Settings → API & MCP**
+Then give it a Tidlly API key. Copy it from **Tidlly → Settings → API & MCP**
 and export it before starting dsh, or put it in `$DSH_HOME/.env`:
 
 ```bash
@@ -44,9 +44,9 @@ The bundle mounts two rows:
 | Row | Package | Role |
 |---|---|---|
 | `tadween` | `dsh-tadween` (this package) | Reads the API key, exposes `ctx.tadween` (`url`, `headers`), and registers the `tadween` skill that teaches the agent the posting workflow and the HTML content rules. |
-| `tadween-mcp` | `@deepseek-ai/dsh-mcp-client` (shipped with dsh) | Connects to `https://studio.tadween.app/mcp` over streamable HTTP with a `Bearer` header and registers the server's tools. |
+| `tadween-mcp` | `@deepseek-ai/dsh-mcp-client` (shipped with dsh) | Connects to `https://app.tidlly.com/mcp` over streamable HTTP with a `Bearer` header and registers the server's tools. |
 
-The model sees the Tadween MCP tools under the `mcp__tadween__` namespace:
+The model sees the Tidlly MCP tools under the `mcp__tadween__` namespace:
 
 | Tool | What it does |
 |---|---|
@@ -60,8 +60,8 @@ The model sees the Tadween MCP tools under the `mcp__tadween__` namespace:
 | `mcp__tadween__generateImageTool` | Generate an image for a post |
 | `mcp__tadween__generateVideoOptions` / `videoFunctionTool` / `generateVideoTool` | Video generation options and generation |
 
-The tool list comes from the server at connect time, so new Tadween tools appear without a
-plugin update. See the [Tadween MCP tools reference](https://tadween.app/ai-agent).
+The tool list comes from the server at connect time, so new Tidlly tools appear without a
+plugin update. See the [Tidlly MCP tools reference](https://tidlly.com/ai-agent).
 
 ## Configuration
 
@@ -72,7 +72,7 @@ A bare `id:` configures the existing row:
 - id: tadween
   config:
     apiKeyEnv: TADWEEN_API_KEY          # env var that holds the key (default)
-    baseUrl: https://studio.tadween.app    # self-hosted: https://your-tadween-server.com
+    baseUrl: https://app.tidlly.com    # self-hosted: https://your-tidlly-server.com
     skill: true                        # register the `tadween` workflow skill
 ```
 
@@ -80,17 +80,17 @@ A bare `id:` configures the existing row:
 |---|---|---|
 | `apiKeyEnv` | `TADWEEN_API_KEY` | Environment variable read at boot for the API key. |
 | `apiKey` | `''` | Inline key. Prefer the env var; this exists for patch-level overrides. |
-| `baseUrl` | `https://studio.tadween.app` | Tadween host. The MCP endpoint is `<baseUrl>/mcp`. Self-hosted instances point this at their backend. |
+| `baseUrl` | `https://app.tidlly.com` | Tidlly host. The MCP endpoint is `<baseUrl>/mcp`. Self-hosted instances point this at their backend. |
 | `skill` | `true` | Register the `tadween` skill on `ctx.skills`. |
 
 Without a key the `tadween` row logs a warning naming the variable to set, and the
 `tadween-mcp` row registers no tools. dsh keeps booting.
 
-## Self-hosted Tadween
+## Self-hosted Tidlly
 
-The MCP server is part of the Tadween backend and listens at `/mcp` (Bearer auth). Point
+The MCP server is part of the Tidlly backend and listens at `/mcp` (Bearer auth). Point
 `baseUrl` at your backend and make sure your reverse proxy forwards `/mcp` with streaming
-HTTP enabled. See [Reverse Proxies](https://github.com/xerk/tadween#readme).
+HTTP enabled. See [Reverse Proxies](https://github.com/tidlly/tidlly#readme).
 
 ## Development
 
@@ -108,8 +108,8 @@ dsh plugin --profile web add /absolute/path/to/tadween-agent/plugins/dsh-tadween
 
 ## Related
 
-- [Tadween CLI](https://github.com/xerk/tadween-agent) — the `tadween` command-line tool and the Claude Code / Cursor / Grok plugins in this repository.
-- [Tadween for AI agents (MCP)](https://tadween.app/ai-agent)
+- [Tidlly CLI](https://github.com/tidlly/tidlly-agent): the `tadween` command-line tool and the Claude Code / Cursor / Grok plugins in this repository.
+- [Tidlly for AI agents (MCP)](https://tidlly.com/ai-agent)
 
 ## Credits and license
 

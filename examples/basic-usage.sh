@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# Basic Tadween CLI Usage Example
+# Basic Tidlly CLI Usage Example
 # Make sure to set your API key first: export TADWEEN_API_KEY=your_key
 
-echo "🚀 Tadween CLI Example Workflow"
+echo "🚀 Tidlly CLI Example Workflow"
 echo ""
 
 # Check if API key is set
@@ -24,7 +24,7 @@ echo ""
 # 2. Create a post
 echo "📝 Step 2: Creating a test post..."
 tadween posts:create \
-  -c "Hello from Tadween CLI! This is an automated test post." \
+  -c "Hello from Tidlly CLI! This is an automated test post." \
   -s "$(date -u -v+1H +%Y-%m-%dT%H:%M:%SZ)" # Schedule 1 hour from now
 echo ""
 

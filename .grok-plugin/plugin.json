@@ -1,16 +1,17 @@
 {
   "name": "tadween",
   "version": "1.0.0",
-  "description": "Tadween social media automation. Schedule posts, manage integrations, upload media, and track analytics across 28+ platforms including X, LinkedIn, Reddit, YouTube, TikTok, and Instagram.",
+  "description": "Tidlly social media automation. Schedule posts, manage integrations, upload media, and track analytics across 28+ platforms including X, LinkedIn, Reddit, YouTube, TikTok, and Instagram.",
   "author": {
     "name": "Xerk LLC",
-    "url": "https://tadween.app"
+    "url": "https://tidlly.com"
   },
-  "homepage": "https://tadween.app",
-  "repository": "https://github.com/xerk/tadween-agent",
+  "homepage": "https://tidlly.com",
+  "repository": "https://github.com/tidlly/tidlly-agent",
   "license": "AGPL-3.0",
   "logo": "assets/logo.svg",
   "keywords": [
+    "tidlly",
     "tadween",
     "tadween cli",
     "social media scheduler",
@@ -24,8 +25,8 @@
   "mcpServers": {
     "tadween": {
       "type": "http",
-      "url": "https://studio.tadween.app/mcp-oauth-dynamic",
-      "note": "Official Tadween MCP server (hosted, streamable HTTP). Authorizes via OAuth on first connection — the agent is prompted to sign in to Tadween; no token or local install required. Lets the agent manage your social media posts"
+      "url": "https://app.tidlly.com/mcp-oauth-dynamic",
+      "note": "Official Tidlly MCP server (hosted, streamable HTTP). Authorizes via OAuth on first connection. The agent is prompted to sign in to Tidlly, with no token or local install required. Lets the agent manage your social media posts"
     }
   }
 }

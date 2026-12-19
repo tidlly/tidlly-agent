@@ -1,4 +1,4 @@
-# Tadween CLI - Command Line Guide
+# Tidlly CLI - Command Line Guide
 
 ## New Syntax: Multiple `-c` and `-m` Flags
 

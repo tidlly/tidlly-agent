@@ -1,4 +1,4 @@
-# Tadween CLI - Improved Syntax! 🎉
+# Tidlly CLI - Improved Syntax! 🎉
 
 ## What Changed
 

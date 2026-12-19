@@ -1,4 +1,4 @@
-# Tadween CLI - Quick Start Guide
+# Tidlly CLI - Quick Start Guide
 
 ## Installation
 
@@ -45,7 +45,7 @@ pnpm add -g tadween
 
 ### 1. Get Your API Key
 
-1. Log in to your Tadween account at https://tadween.app
+1. Log in to your Tidlly account at https://tidlly.com
 2. Navigate to Settings → API Keys
 3. Generate a new API key
 
@@ -284,7 +284,7 @@ tadween posts:delete --help
 
 ## Links
 
-- [Tadween Website](https://tadween.app)
-- [API Documentation](https://tadween.app/ai-agent)
-- [GitHub Repository](https://github.com/xerk/tadween)
-- [Report Issues](https://github.com/xerk/tadween/issues)
+- [Tidlly Website](https://tidlly.com)
+- [API Documentation](https://tidlly.com/ai-agent)
+- [GitHub Repository](https://github.com/tidlly/tidlly)
+- [Report Issues](https://github.com/tidlly/tidlly/issues)

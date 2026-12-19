@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Tadween is now Tidlly. Help text, docs, skill and plugin descriptions use the new name.
+- Links point to https://tidlly.com, https://app.tidlly.com and https://github.com/tidlly/tidlly-agent.
+- The default API URL is now `https://app.tidlly.com/api` and the default MCP host is `https://app.tidlly.com`. The old `studio.tadween.app` addresses still work.
+- The npm packages (`tadween`, `dsh-tadween`), the `tadween` command, the skill and plugin names, the `TADWEEN_*` environment variables and `~/.tadween/credentials.json` are unchanged.
+
 ## [1.0.0] - 2026-10-13
 
 First release as `tadween`, based on the Postiz CLI 2.0.20 ([gitroomhq/postiz-agent](https://github.com/gitroomhq/postiz-agent), AGPL-3.0).

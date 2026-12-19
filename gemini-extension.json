@@ -1,11 +1,11 @@
 {
   "name": "tadween",
   "version": "1.0.0",
-  "description": "Tadween social media automation: schedule, draft, and publish posts, manage connected channels, upload media, and track analytics across 28+ platforms including X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Reddit, Bluesky, Mastodon, Discord, Slack, and Telegram. Bundles the tadween skill and the hosted Tadween MCP server.",
+  "description": "Tidlly social media automation: schedule, draft, and publish posts, manage connected channels, upload media, and track analytics across 28+ platforms including X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Reddit, Bluesky, Mastodon, Discord, Slack, and Telegram. Bundles the tadween skill and the hosted Tidlly MCP server.",
   "mcpServers": {
     "tadween": {
-      "httpUrl": "https://studio.tadween.app/mcp-oauth-dynamic",
-      "description": "Official Tadween MCP server (hosted, streamable HTTP). Authorizes via OAuth on first connection: Gemini CLI opens a browser to sign in to Tadween; no token or local install required."
+      "httpUrl": "https://app.tidlly.com/mcp-oauth-dynamic",
+      "description": "Official Tidlly MCP server (hosted, streamable HTTP). Authorizes via OAuth on first connection: Gemini CLI opens a browser to sign in to Tidlly; no token or local install required."
     }
   }
 }

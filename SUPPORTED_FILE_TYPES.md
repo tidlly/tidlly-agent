@@ -1,6 +1,6 @@
 # Supported File Types for Upload
 
-The Tadween CLI now correctly detects and uploads various media types.
+The Tidlly CLI now correctly detects and uploads various media types.
 
 ## How It Works
 
@@ -99,8 +99,8 @@ Response:
 ```json
 {
   "id": "upload-123",
-  "path": "https://studio.tadween.app/uploads/photo.jpg",
-  "url": "https://studio.tadween.app/uploads/photo.jpg"
+  "path": "https://app.tidlly.com/uploads/photo.jpg",
+  "url": "https://app.tidlly.com/uploads/photo.jpg"
 }
 ```
 
@@ -114,8 +114,8 @@ Response:
 ```json
 {
   "id": "upload-456",
-  "path": "https://studio.tadween.app/uploads/promo.mp4",
-  "url": "https://studio.tadween.app/uploads/promo.mp4"
+  "path": "https://app.tidlly.com/uploads/promo.mp4",
+  "url": "https://app.tidlly.com/uploads/promo.mp4"
 }
 ```
 

@@ -1,28 +1,30 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Tadween" width="96" />
+  <img src="assets/logo.svg" alt="Tidlly" width="96" />
 </p>
 
 <p align="center">
   <strong>Schedule posts with agents to:</strong><br />
-  <a href="https://tadween.app/chatgpt">ChatGPT</a> ·
-  <a href="https://tadween.app/claude">Claude</a> ·
-  <a href="https://tadween.app/cursor">Cursor</a> ·
-  <a href="https://tadween.app/ai-agent">Claude Code, Codex, Gemini CLI and other MCP clients</a> ·
-  <a href="https://tadween.app/ai-agent">AI Agents CLI</a>
+  <a href="https://tidlly.com/chatgpt">ChatGPT</a> ·
+  <a href="https://tidlly.com/claude">Claude</a> ·
+  <a href="https://tidlly.com/cursor">Cursor</a> ·
+  <a href="https://tidlly.com/ai-agent">Claude Code, Codex, Gemini CLI and other MCP clients</a> ·
+  <a href="https://tidlly.com/ai-agent">AI Agents CLI</a>
 </p>
 
-> Tadween CLI and agent skill. Based on [Postiz](https://github.com/gitroomhq/postiz-agent) by gitroomhq, licensed under AGPL-3.0 (see [LICENSE](LICENSE)). Tadween is a product of Xerk LLC.
+> Tidlly (formerly Tadween) CLI and agent skill. The npm package, the `tadween` command, the skill and plugin names and the `TADWEEN_*` environment variables keep their old names, so existing installs keep working.
+>
+> Based on [Postiz](https://github.com/gitroomhq/postiz-agent) by gitroomhq, licensed under AGPL-3.0 (see [LICENSE](LICENSE)). Tidlly is a product of Xerk LLC.
 
 ## Install as a skill
 
 ```bash
-npx skills add xerk/tadween-agent
+npx skills add tidlly/tidlly-agent
 ```
 
 ### Claude Code plugin
 
 ```bash
-/plugin marketplace add xerk/tadween-agent
+/plugin marketplace add tidlly/tidlly-agent
 /plugin install tadween@tadween-agent
 ```
 
@@ -30,7 +32,7 @@ npx skills add xerk/tadween-agent
 
 This repo carries its own `.grok-plugin/plugin.json` manifest and `.grok-plugin/marketplace.json` catalog, so it can be added to Grok Build as a marketplace source directly.
 
-The Grok plugin also bundles the hosted Tadween MCP server (`https://studio.tadween.app/mcp-oauth-dynamic`) via the `mcpServers` field in `.grok-plugin/plugin.json` — you'll be asked to sign in to Tadween on first connection; no token or local install needed. The Claude Code and Cursor plugins are skill/CLI-only and do not register an MCP server.
+The Grok plugin also bundles the hosted Tidlly MCP server (`https://app.tidlly.com/mcp-oauth-dynamic`) via the `mcpServers` field in `.grok-plugin/plugin.json`. You'll be asked to sign in to Tidlly on first connection; no token or local install needed. The Claude Code and Cursor plugins are skill/CLI-only and do not register an MCP server.
 
 ### Cursor plugin
 
@@ -39,7 +41,7 @@ This repo ships a [Cursor plugin](https://cursor.com/docs/reference/plugins) man
 - **Local install (development):**
 
   ```bash
-  git clone https://github.com/xerk/tadween-agent.git
+  git clone https://github.com/tidlly/tidlly-agent.git
   ln -s "$(pwd)/tadween-agent" ~/.cursor/plugins/local/tadween
   ```
 
@@ -52,36 +54,36 @@ The plugin exposes the `tadween` skill, which drives the `tadween` CLI (the CLI 
 This repo is a [Gemini CLI extension](https://geminicli.com/docs/extensions/) (`gemini-extension.json` at the root).
 
 ```bash
-gemini extensions install https://github.com/xerk/tadween-agent
+gemini extensions install https://github.com/tidlly/tidlly-agent
 ```
 
-It installs the `tadween` skill and the hosted Tadween MCP server (`https://studio.tadween.app/mcp-oauth-dynamic`). Gemini CLI opens a browser to sign in to Tadween on first use; run `/mcp auth tadween` to re-authenticate. The skill drives the `tadween` CLI for media uploads, so install it with `npm install -g tadween` for image or video posts.
+It installs the `tadween` skill and the hosted Tidlly MCP server (`https://app.tidlly.com/mcp-oauth-dynamic`). Gemini CLI opens a browser to sign in to Tidlly on first use; run `/mcp auth tadween` to re-authenticate. The skill drives the `tadween` CLI for media uploads, so install it with `npm install -g tadween` for image or video posts.
 
 ### Qwen Code
 
 Qwen Code installs Claude Code marketplaces directly, so no separate manifest is needed:
 
 ```bash
-qwen extensions install xerk/tadween-agent:tadween
+qwen extensions install tidlly/tidlly-agent:tadween
 ```
 
 ### DeepSeek Harness plugin
 
-This repo ships a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) bundle at [`plugins/dsh-tadween`](plugins/dsh-tadween). It connects the agent to the hosted Tadween MCP server and registers a `tadween` workflow skill.
+This repo ships a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) bundle at [`plugins/dsh-tadween`](plugins/dsh-tadween). It connects the agent to the hosted Tidlly MCP server and registers a `tadween` workflow skill.
 
 ```bash
-dsh plugin --profile web add "github:xerk/tadween-agent#path:/plugins/dsh-tadween"
-export TADWEEN_API_KEY=your-api-key   # Tadween → Settings → API & MCP
+dsh plugin --profile web add "github:tidlly/tidlly-agent#path:/plugins/dsh-tadween"
+export TADWEEN_API_KEY=your-api-key   # Tidlly → Settings → API & MCP
 dsh web
 ```
 
-The Tadween tools then appear as `mcp__tadween__*` (`integrationList`, `integrationSchema`, `schedulePostTool`, ...). Self-hosted instances override `baseUrl` on the `tadween` row. See the [plugin README](plugins/dsh-tadween/README.md) for configuration.
+The Tidlly tools then appear as `mcp__tadween__*` (`integrationList`, `integrationSchema`, `schedulePostTool`, ...). Self-hosted instances override `baseUrl` on the `tadween` row. See the [plugin README](plugins/dsh-tadween/README.md) for configuration.
 
-# Tadween CLI
+# Tidlly CLI
 
 **Social media automation CLI for AI agents** - Schedule posts across 28+ platforms programmatically.
 
-The Tadween CLI provides a command-line interface to the Tadween API, enabling developers and AI agents to automate social media posting, manage content, and handle media uploads across platforms like Twitter/X, LinkedIn, Reddit, YouTube, TikTok, Instagram, Facebook, and more.
+The Tidlly CLI provides a command-line interface to the Tidlly API, enabling developers and AI agents to automate social media posting, manage content, and handle media uploads across platforms like Twitter/X, LinkedIn, Reddit, YouTube, TikTok, Instagram, Facebook, and more.
 
 ---
 
@@ -133,7 +135,7 @@ export TADWEEN_API_KEY=your_api_key_here
 **Optional:** Custom API endpoint
 
 ```bash
-export TADWEEN_API_URL=https://studio.tadween.app/api   # default; set it for a self-hosted instance
+export TADWEEN_API_URL=https://app.tidlly.com/api   # default; set it for a self-hosted instance
 ```
 
 > **Note:** OAuth2 credentials take priority over the API key when both are present.
@@ -341,7 +343,7 @@ tadween upload <file-path>
 
 **⚠️ IMPORTANT: Upload Files Before Posting**
 
-You **must** upload media files to Tadween before using them in posts. Many platforms (especially TikTok, Instagram, and YouTube) require verified/trusted URLs and will reject external links.
+You **must** upload media files to Tidlly before using them in posts. Many platforms (especially TikTok, Instagram, and YouTube) require verified/trusted URLs and will reject external links.
 
 **Workflow:**
 1. Upload your file using `tadween upload`
@@ -358,14 +360,14 @@ You **must** upload media files to Tadween before using them in posts. Many plat
 RESULT=$(tadween upload video.mp4)
 PATH=$(echo "$RESULT" | jq -r '.path')
 
-# 2. Use the Tadween URL in your post
+# 2. Use the Tidlly URL in your post
 tadween posts:create -c "Check out my video!" -s "2024-12-31T12:00:00Z" -m "$PATH" -i "tiktok-id"
 ```
 
 **Why this is required:**
 - **TikTok, Instagram, YouTube** only accept URLs from trusted domains
 - **Security:** Platforms verify media sources to prevent abuse
-- **Reliability:** Tadween ensures your media is always accessible
+- **Reliability:** Tidlly ensures your media is always accessible
 
 ---
 
@@ -669,7 +671,7 @@ done
 
 ## API Endpoints
 
-The CLI interacts with these Tadween API endpoints:
+The CLI interacts with these Tidlly API endpoints:
 
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
@@ -696,8 +698,8 @@ The CLI interacts with these Tadween API endpoints:
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `TADWEEN_API_KEY` | No* | - | Your Tadween API key |
-| `TADWEEN_API_URL` | No | `https://studio.tadween.app/api` | Custom API endpoint |
+| `TADWEEN_API_KEY` | No* | - | Your Tidlly API key |
+| `TADWEEN_API_URL` | No | `https://app.tidlly.com/api` | Custom API endpoint |
 | `TADWEEN_AUTH_SERVER` | No | `https://cli-auth.tadween.app` | Custom auth server URL |
 
 *Either OAuth2 (via `tadween auth:login`) or `TADWEEN_API_KEY` is required.
@@ -820,7 +822,7 @@ tadween posts:create --help                        # Command help
 
 ## Contributing
 
-Issues and pull requests: [xerk/tadween-agent](https://github.com/xerk/tadween-agent).
+Issues and pull requests: [tidlly/tidlly-agent](https://github.com/tidlly/tidlly-agent).
 
 1. Fork the repository
 2. Create a feature branch from `tadween`
@@ -832,16 +834,16 @@ Issues and pull requests: [xerk/tadween-agent](https://github.com/xerk/tadween-a
 
 ## Credits and license
 
-Tadween CLI is based on the [Postiz CLI and agent skill](https://github.com/gitroomhq/postiz-agent) by gitroomhq (Nevo David), and stays under the same license: AGPL-3.0. See [LICENSE](LICENSE).
+Tidlly CLI is based on the [Postiz CLI and agent skill](https://github.com/gitroomhq/postiz-agent) by gitroomhq (Nevo David), and stays under the same license: AGPL-3.0. See [LICENSE](LICENSE).
 
 ---
 
 ## Links
 
-- **Website:** [tadween.app](https://tadween.app)
-- **AI agents and MCP:** [tadween.app/ai-agent](https://tadween.app/ai-agent)
-- **GitHub:** [xerk/tadween-agent](https://github.com/xerk/tadween-agent)
-- **Issues:** [Report bugs](https://github.com/xerk/tadween-agent/issues)
+- **Website:** [tidlly.com](https://tidlly.com)
+- **AI agents and MCP:** [tidlly.com/ai-agent](https://tidlly.com/ai-agent)
+- **GitHub:** [tidlly/tidlly-agent](https://github.com/tidlly/tidlly-agent)
+- **Issues:** [Report bugs](https://github.com/tidlly/tidlly-agent/issues)
 
 ---
 

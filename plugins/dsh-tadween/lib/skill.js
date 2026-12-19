@@ -1,7 +1,7 @@
 /**
  * The `tadween` skill body registered on `ctx.skills`.
  *
- * It teaches the agent the order of operations for the Tadween MCP tools that
+ * It teaches the agent the order of operations for the Tidlly MCP tools that
  * the sibling `tadween-mcp` row exposes as `mcp__tadween__*`. Kept as a plain
  * string so the plugin ships no extra files and needs no filesystem access.
  */
@@ -9,12 +9,12 @@
 export const SKILL_NAME = 'tadween'
 
 export const SKILL_DESCRIPTION =
-  'Schedule, draft, or publish social media posts through Tadween (X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Reddit, Bluesky, Mastodon, Discord, Slack, Telegram and more). Use when the user wants to post to social media, list connected channels, or plan a content calendar.'
+  'Schedule, draft, or publish social media posts through Tidlly (X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Reddit, Bluesky, Mastodon, Discord, Slack, Telegram and more). Use when the user wants to post to social media, list connected channels, or plan a content calendar.'
 
-export const SKILL_CONTENT = `# Tadween
+export const SKILL_CONTENT = `# Tidlly
 
-Tadween is a social media scheduler. The \`mcp__tadween__*\` tools talk to the
-user's Tadween account. Always follow this order:
+Tidlly is a social media scheduler. The \`mcp__tadween__*\` tools talk to the
+user's Tidlly account. Always follow this order:
 
 ## 1. Find the channel
 
@@ -82,6 +82,6 @@ been published yet.
 ## Setup
 
 The tools are missing when no API key is configured. The key comes from the
-\`TADWEEN_API_KEY\` environment variable (Tadween → Settings → API & MCP). Self-hosted instances set \`baseUrl\` on the \`tadween\` row in the
+\`TADWEEN_API_KEY\` environment variable (Tidlly → Settings → API & MCP). Self-hosted instances set \`baseUrl\` on the \`tadween\` row in the
 profile's \`cordis.patch.yml\`.
 `

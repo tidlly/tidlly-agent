@@ -1,7 +1,7 @@
 {
   "name": "tadween",
   "version": "1.0.0",
-  "description": "Tadween CLI - Command line interface for the Tadween social media scheduling API",
+  "description": "Tidlly CLI - Command line interface for the Tidlly social media scheduling API",
   "main": "dist/index.js",
   "bin": {
     "tadween": "./dist/index.js"
@@ -22,6 +22,7 @@
     "LICENSE"
   ],
   "keywords": [
+    "tidlly",
     "tadween",
     "cli",
     "social-media",
@@ -41,11 +42,11 @@
   "license": "AGPL-3.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xerk/tadween-agent.git"
+    "url": "git+https://github.com/tidlly/tidlly-agent.git"
   },
-  "homepage": "https://tadween.app",
+  "homepage": "https://tidlly.com",
   "bugs": {
-    "url": "https://github.com/xerk/tadween-agent/issues"
+    "url": "https://github.com/tidlly/tidlly-agent/issues"
   },
   "engines": {
     "node": ">=18.0.0"

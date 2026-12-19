@@ -2,10 +2,10 @@
   "name": "tadween-agent",
   "owner": {
     "name": "Xerk LLC",
-    "url": "https://tadween.app"
+    "url": "https://tidlly.com"
   },
   "metadata": {
-    "description": "Tadween social media automation skill for scheduling posts across 28+ platforms",
+    "description": "Tidlly social media automation skill for scheduling posts across 28+ platforms",
     "version": "1.0.0"
   },
   "plugins": [

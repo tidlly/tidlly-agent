@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# Tadween CLI - Command Line Examples
+# Tidlly CLI - Command Line Examples
 # Demonstrating the new -c and -m flag syntax
 
-echo "🚀 Tadween CLI Command Line Examples"
+echo "🚀 Tidlly CLI Command Line Examples"
 echo ""
 
 # Make sure API key is set
@@ -58,7 +58,7 @@ echo ""
 echo "🧵 Example 5: Twitter thread with 2-second delays"
 echo "Command:"
 echo 'tadween posts:create \'
-echo '  -c "🧵 How to use Tadween CLI (1/5)" \'
+echo '  -c "🧵 How to use Tidlly CLI (1/5)" \'
 echo '  -m "thread-intro.jpg" \'
 echo '  -c "Step 1: Install the CLI (2/5)" \'
 echo '  -m "step1-screenshot.jpg" \'

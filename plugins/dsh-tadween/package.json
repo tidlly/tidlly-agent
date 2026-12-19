@@ -1,7 +1,7 @@
 {
   "name": "dsh-tadween",
   "version": "1.0.0",
-  "description": "DeepSeek Harness plugin that connects the agent to Tadween over MCP: list connected channels, fetch platform posting rules, and schedule, draft, or publish social media posts across 28+ platforms.",
+  "description": "DeepSeek Harness plugin that connects the agent to Tidlly over MCP: list connected channels, fetch platform posting rules, and schedule, draft, or publish social media posts across 28+ platforms.",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
@@ -34,6 +34,7 @@
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
+    "tidlly",
     "tadween",
     "mcp",
     "social-media",
@@ -43,16 +44,16 @@
   ],
   "author": {
     "name": "Xerk LLC",
-    "url": "https://tadween.app"
+    "url": "https://tidlly.com"
   },
-  "homepage": "https://github.com/xerk/tadween-agent/tree/tadween/plugins/dsh-tadween#readme",
+  "homepage": "https://github.com/tidlly/tidlly-agent/tree/tadween/plugins/dsh-tadween#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xerk/tadween-agent.git",
+    "url": "git+https://github.com/tidlly/tidlly-agent.git",
     "directory": "plugins/dsh-tadween"
   },
   "bugs": {
-    "url": "https://github.com/xerk/tadween-agent/issues"
+    "url": "https://github.com/tidlly/tidlly-agent/issues"
   },
   "license": "AGPL-3.0",
   "publishConfig": {

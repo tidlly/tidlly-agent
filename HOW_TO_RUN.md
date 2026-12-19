@@ -1,4 +1,4 @@
-# How to Run the Tadween CLI
+# How to Run the Tidlly CLI
 
 There are several ways to run the CLI, depending on your needs.
 
@@ -201,11 +201,11 @@ tadween --help
 
 ### Required
 
-- `TADWEEN_API_KEY` - Your Tadween API key (required for all operations)
+- `TADWEEN_API_KEY` - Your Tidlly API key (required for all operations)
 
 ### Optional
 
-- `TADWEEN_API_URL` - Custom API endpoint (default: `https://studio.tadween.app/api`)
+- `TADWEEN_API_URL` - Custom API endpoint (default: `https://app.tidlly.com/api`)
 
 ### Setting Environment Variables
 

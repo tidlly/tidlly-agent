@@ -17,10 +17,10 @@ test('named exports only, with a stable plugin name', () => {
 
 test('resolveConnection reads the key from the configured env var', () => {
   const conn = plugin.resolveConnection(
-    { apiKeyEnv: 'TADWEEN_API_KEY', apiKey: '', baseUrl: 'https://studio.tadween.app' },
+    { apiKeyEnv: 'TADWEEN_API_KEY', apiKey: '', baseUrl: 'https://app.tidlly.com' },
     { TADWEEN_API_KEY: 'abc123' },
   )
-  assert.equal(conn.url, 'https://studio.tadween.app/mcp')
+  assert.equal(conn.url, 'https://app.tidlly.com/mcp')
   assert.deepEqual(conn.headers, { Authorization: 'Bearer abc123' })
   assert.equal(conn.configured, true)
   assert.equal(conn.source, 'env.TADWEEN_API_KEY')
@@ -28,10 +28,10 @@ test('resolveConnection reads the key from the configured env var', () => {
 
 test('resolveConnection prefers an inline key and normalizes self-hosted URLs', () => {
   const conn = plugin.resolveConnection(
-    { apiKeyEnv: 'TADWEEN_API_KEY', apiKey: 'inline', baseUrl: 'https://tadween.example.com/' },
+    { apiKeyEnv: 'TADWEEN_API_KEY', apiKey: 'inline', baseUrl: 'https://tidlly.example.com/' },
     { TADWEEN_API_KEY: 'ignored' },
   )
-  assert.equal(conn.url, 'https://tadween.example.com/mcp')
+  assert.equal(conn.url, 'https://tidlly.example.com/mcp')
   assert.deepEqual(conn.headers, { Authorization: 'Bearer inline' })
   assert.equal(conn.source, 'config.apiKey')
 })
@@ -54,7 +54,7 @@ test('apply provides ctx.tadween and registers the skill', () => {
     },
   }
   plugin.apply(ctx, { apiKey: 'k' })
-  assert.equal(provided.tadween.url, 'https://studio.tadween.app/mcp')
+  assert.equal(provided.tadween.url, 'https://app.tidlly.com/mcp')
   assert.equal(provided.tadween.headers.Authorization, 'Bearer k')
   assert.equal(provided.tadween.configured, true)
   assert.equal(registered.length, 1)

@@ -1,21 +1,22 @@
 {
   "name": "tadween-agent",
-  "description": "Tadween social media automation for AI agents — schedule and publish posts across 28+ platforms",
+  "description": "Tidlly social media automation for AI agents. Schedule and publish posts across 28+ platforms.",
   "owner": {
     "name": "Xerk LLC",
-    "url": "https://tadween.app"
+    "url": "https://tidlly.com"
   },
   "plugins": [
     {
       "name": "tadween",
-      "description": "Tadween social media automation. Schedule posts, manage integrations, upload media, and track analytics across 28+ platforms including X, LinkedIn, Reddit, YouTube, TikTok, and Instagram.",
+      "description": "Tidlly social media automation. Schedule posts, manage integrations, upload media, and track analytics across 28+ platforms including X, LinkedIn, Reddit, YouTube, TikTok, and Instagram.",
       "category": "productivity",
       "source": {
         "type": "local",
         "path": "./"
       },
-      "homepage": "https://tadween.app",
+      "homepage": "https://tidlly.com",
       "keywords": [
+        "tidlly",
         "tadween",
         "social media scheduler",
         "social media agentic scheduler",
@@ -23,7 +24,8 @@
         "social media automation"
       ],
       "domains": [
-        "tadween.app"
+        "tidlly.com",
+        "app.tidlly.com"
       ]
     }
   ]

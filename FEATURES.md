@@ -1,10 +1,10 @@
-# Tadween CLI - Feature Summary
+# Tidlly CLI - Feature Summary
 
 ## ✅ Complete Feature Set
 
 ### Posts with Comments and Media - FULLY SUPPORTED
 
-The Tadween CLI **fully supports** the complete API structure including:
+The Tidlly CLI **fully supports** the complete API structure including:
 
 #### ✅ Posts with Comments
 - Main post content
@@ -283,6 +283,6 @@ tadween posts:create --json complex-post.json
 - ✅ Each post can have multiple images
 - ✅ Use JSON files for full control
 - ✅ See examples/ directory for working templates
-- ✅ Fully compatible with the Tadween API structure
+- ✅ Fully compatible with the Tidlly API structure
 
-The CLI supports the **complete Tadween API** including all advanced features!
+The CLI supports the **complete Tidlly API** including all advanced features!

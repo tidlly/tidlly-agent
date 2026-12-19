@@ -1,10 +1,10 @@
-# Tadween CLI - Advanced Examples
+# Tidlly CLI - Advanced Examples
 
-This directory contains examples demonstrating the full capabilities of the Tadween CLI, including posts with comments and multiple media.
+This directory contains examples demonstrating the full capabilities of the Tidlly CLI, including posts with comments and multiple media.
 
 ## Understanding the Post Structure
 
-The Tadween API supports a rich post structure:
+The Tidlly API supports a rich post structure:
 
 ```typescript
 {
@@ -299,7 +299,7 @@ tadween posts:create --json thread.json
 Common errors and solutions:
 
 1. **Invalid integration ID** - Run `integrations:list` to get valid IDs
-2. **Invalid image path** - Ensure images are accessible URLs or uploaded to Tadween first
+2. **Invalid image path** - Ensure images are accessible URLs or uploaded to Tidlly first
 3. **Missing required fields** - Check that `type`, `date`, `shortLink`, `tags`, and `posts` are all present
 4. **Invalid date format** - Use ISO 8601 format: `YYYY-MM-DDTHH:mm:ssZ`
 

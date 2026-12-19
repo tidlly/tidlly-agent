@@ -1,8 +1,8 @@
-# Tadween CLI - Creation Summary
+# Tidlly CLI - Creation Summary
 
 ## ✅ What Was Created
 
-A complete, production-ready CLI package for the Tadween API has been successfully created at `apps/cli/`.
+A complete, production-ready CLI package for the Tidlly API has been successfully created at `apps/cli/`.
 
 ### Package Details
 
@@ -19,7 +19,7 @@ A complete, production-ready CLI package for the Tadween API has been successful
 apps/cli/
 ├── src/                          # Source code (359 lines)
 │   ├── index.ts                  # CLI entry point with yargs
-│   ├── api.ts                    # Tadween API client
+│   ├── api.ts                    # Tidlly API client
 │   ├── config.ts                 # Environment configuration
 │   └── commands/
 │       ├── posts.ts              # Post management
@@ -197,7 +197,7 @@ tadween posts:create -c "Your content here"
 - ✅ CLI package created in apps/cli
 - ✅ Package name is "tadween"
 - ✅ Uses TADWEEN_API_KEY environment variable
-- ✅ Integrates with Tadween public API
+- ✅ Integrates with Tidlly public API
 - ✅ Built for AI agent usage
 - ✅ SKILL.md created with comprehensive guide
 - ✅ README.md with full documentation
@@ -259,7 +259,7 @@ pnpm run publish
 
 ## 🎉 Summary
 
-A complete, production-ready CLI tool for Tadween has been created with:
+A complete, production-ready CLI tool for Tidlly has been created with:
 
 - ✅ All requested features implemented
 - ✅ Comprehensive documentation for users and AI agents

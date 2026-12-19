@@ -1,6 +1,6 @@
 {
   "tadween": {
     "type": "http",
-    "url": "https://studio.tadween.app/mcp-oauth-dynamic"
+    "url": "https://app.tidlly.com/mcp-oauth-dynamic"
   }
 }

@@ -2,7 +2,7 @@
  * dsh-tadween provider plugin.
  *
  * Provides the `tadween` service so the bundle's cordis.patch.yml can point one
- * `@deepseek-ai/dsh-mcp-client` row at the Tadween MCP server without putting
+ * `@deepseek-ai/dsh-mcp-client` row at the Tidlly MCP server without putting
  * the API key in configuration: the mcp-client row injects `tadween` and reads
  * `ctx.tadween.url` / `ctx.tadween.headers` in its `!!js` config.
  *
@@ -22,15 +22,15 @@ export const name = 'dsh-tadween'
 /** Service provided by this plugin and injected by the mcp-client row. */
 export const TADWEEN_SERVICE = 'tadween'
 
-/** Default Tadween host; self-hosted instances override `baseUrl`. */
-export const DEFAULT_BASE_URL = 'https://studio.tadween.app'
+/** Default Tidlly host; self-hosted instances override `baseUrl`. */
+export const DEFAULT_BASE_URL = 'https://app.tidlly.com'
 
 export const Config = z.object({
-  /** Environment variable that holds the Tadween API key. */
+  /** Environment variable that holds the Tidlly API key. */
   apiKeyEnv: z.string().default('TADWEEN_API_KEY'),
   /** Inline API key. Prefer `apiKeyEnv`; this exists for patch-level overrides. */
   apiKey: z.string().role('secret').default(''),
-  /** Tadween host. The MCP endpoint is `<baseUrl>/mcp`. */
+  /** Tidlly host. The MCP endpoint is `<baseUrl>/mcp`. */
   baseUrl: z.string().default(DEFAULT_BASE_URL),
   /** Register the `tadween` workflow skill on `ctx.skills`. */
   skill: z.boolean().default(true),
@@ -69,10 +69,10 @@ export function apply(ctx, config) {
   const log = ctx.logger ?? console
 
   if (conn.configured) {
-    log.info?.(`dsh-tadween: Tadween MCP endpoint ${conn.url} (key from ${conn.source})`)
+    log.info?.(`dsh-tadween: Tidlly MCP endpoint ${conn.url} (key from ${conn.source})`)
   } else {
     log.warn?.(
-      `dsh-tadween: no Tadween API key found — set ${cfg.apiKeyEnv} (Tadween → Settings → API & MCP) ` +
+      `dsh-tadween: no Tidlly API key found. Set ${cfg.apiKeyEnv} (Tidlly → Settings → API & MCP) ` +
         `or \`apiKey\` on the \`tadween\` row; the tadween-mcp row will connect to ${conn.url} without credentials and register no tools.`,
     )
   }
