@@ -4,8 +4,8 @@ This repository publishes two packages:
 
 | Package | Folder | Tag | Install |
 |---------|--------|-----|---------|
-| [`tadween`](https://www.npmjs.com/package/tadween) (CLI, command `tadween`) | `.` | `v<version>` | `npm install -g tadween` |
-| [`dsh-tadween`](https://www.npmjs.com/package/dsh-tadween) (DeepSeek Harness bundle) | `plugins/dsh-tadween` | `dsh-v<version>` | `dsh plugin --profile web add dsh-tadween` |
+| [`tidlly`](https://www.npmjs.com/package/tidlly) (CLI, command `tidlly`) | `.` | `v<version>` | `npm install -g tidlly` |
+| [`dsh-tidlly`](https://www.npmjs.com/package/dsh-tidlly) (DeepSeek Harness bundle) | `plugins/dsh-tidlly` | `dsh-v<version>` | `dsh plugin --profile web add dsh-tidlly` |
 
 Publishing runs in GitHub Actions (`.github/workflows/publish.yml`) with npm provenance.
 
@@ -18,7 +18,7 @@ Publishing runs in GitHub Actions (`.github/workflows/publish.yml`) with npm pro
 
 ## Release
 
-1. Bump `version` in the package's `package.json` (and the `version` fields in `.claude-plugin/`, `.cursor-plugin/`, `.grok-plugin/` and `gemini-extension.json` for the CLI), add a `CHANGELOG.md` entry, commit to `tadween`.
+1. Bump `version` in the package's `package.json` (and the `version` fields in `.claude-plugin/`, `.cursor-plugin/`, `.grok-plugin/` and `gemini-extension.json` for the CLI), add a `CHANGELOG.md` entry, commit to `tidlly`.
 2. Tag and push: `git tag v1.0.1 && git push origin v1.0.1` (or `dsh-v1.0.1`).
 3. The workflow checks the tag matches `package.json`, builds, and runs `npm publish --access public --provenance`.
 

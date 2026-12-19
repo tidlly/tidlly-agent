@@ -1,5 +1,5 @@
 {
-  "tadween": {
+  "tidlly": {
     "type": "http",
     "url": "https://app.tidlly.com/mcp-oauth-dynamic"
   }

@@ -1,14 +1,14 @@
 {
-  "name": "tadween",
+  "name": "tidlly",
   "version": "1.0.0",
   "description": "Tidlly CLI - Command line interface for the Tidlly social media scheduling API",
   "main": "dist/index.js",
   "bin": {
-    "tadween": "./dist/index.js"
+    "tidlly": "./dist/index.js"
   },
   "scripts": {
     "dev": "tsup --watch",
-    "sync-skill": "cp SKILL.md skills/tadween/SKILL.md",
+    "sync-skill": "cp SKILL.md skills/tidlly/SKILL.md",
     "build": "tsup",
     "start": "node ./dist/index.js",
     "prepublishOnly": "pnpm run build",
@@ -23,7 +23,6 @@
   ],
   "keywords": [
     "tidlly",
-    "tadween",
     "cli",
     "social-media",
     "scheduling",

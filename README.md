@@ -11,9 +11,7 @@
   <a href="https://tidlly.com/ai-agent">AI Agents CLI</a>
 </p>
 
-> Tidlly (formerly Tadween) CLI and agent skill. The npm package, the `tadween` command, the skill and plugin names and the `TADWEEN_*` environment variables keep their old names, so existing installs keep working.
->
-> Based on [Postiz](https://github.com/gitroomhq/postiz-agent) by gitroomhq, licensed under AGPL-3.0 (see [LICENSE](LICENSE)). Tidlly is a product of Xerk LLC.
+> Tidlly CLI and agent skill. Based on [Postiz](https://github.com/gitroomhq/postiz-agent) by gitroomhq, licensed under AGPL-3.0 (see [LICENSE](LICENSE)). Tidlly is a product of Xerk LLC.
 
 ## Install as a skill
 
@@ -25,7 +23,7 @@ npx skills add tidlly/tidlly-agent
 
 ```bash
 /plugin marketplace add tidlly/tidlly-agent
-/plugin install tadween@tadween-agent
+/plugin install tidlly@tidlly-agent
 ```
 
 ### Grok Build plugin
@@ -42,12 +40,12 @@ This repo ships a [Cursor plugin](https://cursor.com/docs/reference/plugins) man
 
   ```bash
   git clone https://github.com/tidlly/tidlly-agent.git
-  ln -s "$(pwd)/tadween-agent" ~/.cursor/plugins/local/tadween
+  ln -s "$(pwd)/tidlly-agent" ~/.cursor/plugins/local/tidlly
   ```
 
   then restart Cursor or run **Developer: Reload Window**.
 
-The plugin exposes the `tadween` skill, which drives the `tadween` CLI (the CLI handles media uploads, which is required for image/video posts). Make sure the CLI is installed (`npm install -g tadween`) and authenticated (`tadween auth:login` or `export TADWEEN_API_KEY=...`) before asking the agent to post.
+The plugin exposes the `tidlly` skill, which drives the `tidlly` CLI (the CLI handles media uploads, which is required for image/video posts). Make sure the CLI is installed (`npm install -g tidlly`) and authenticated (`tidlly auth:login` or `export TIDLLY_API_KEY=...`) before asking the agent to post.
 
 ### Gemini CLI extension
 
@@ -57,27 +55,27 @@ This repo is a [Gemini CLI extension](https://geminicli.com/docs/extensions/) (`
 gemini extensions install https://github.com/tidlly/tidlly-agent
 ```
 
-It installs the `tadween` skill and the hosted Tidlly MCP server (`https://app.tidlly.com/mcp-oauth-dynamic`). Gemini CLI opens a browser to sign in to Tidlly on first use; run `/mcp auth tadween` to re-authenticate. The skill drives the `tadween` CLI for media uploads, so install it with `npm install -g tadween` for image or video posts.
+It installs the `tidlly` skill and the hosted Tidlly MCP server (`https://app.tidlly.com/mcp-oauth-dynamic`). Gemini CLI opens a browser to sign in to Tidlly on first use; run `/mcp auth tidlly` to re-authenticate. The skill drives the `tidlly` CLI for media uploads, so install it with `npm install -g tidlly` for image or video posts.
 
 ### Qwen Code
 
 Qwen Code installs Claude Code marketplaces directly, so no separate manifest is needed:
 
 ```bash
-qwen extensions install tidlly/tidlly-agent:tadween
+qwen extensions install tidlly/tidlly-agent:tidlly
 ```
 
 ### DeepSeek Harness plugin
 
-This repo ships a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) bundle at [`plugins/dsh-tadween`](plugins/dsh-tadween). It connects the agent to the hosted Tidlly MCP server and registers a `tadween` workflow skill.
+This repo ships a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) bundle at [`plugins/dsh-tidlly`](plugins/dsh-tidlly). It connects the agent to the hosted Tidlly MCP server and registers a `tidlly` workflow skill.
 
 ```bash
-dsh plugin --profile web add "github:tidlly/tidlly-agent#path:/plugins/dsh-tadween"
-export TADWEEN_API_KEY=your-api-key   # Tidlly → Settings → API & MCP
+dsh plugin --profile web add "github:tidlly/tidlly-agent#path:/plugins/dsh-tidlly"
+export TIDLLY_API_KEY=your-api-key   # Tidlly → Settings → API & MCP
 dsh web
 ```
 
-The Tidlly tools then appear as `mcp__tadween__*` (`integrationList`, `integrationSchema`, `schedulePostTool`, ...). Self-hosted instances override `baseUrl` on the `tadween` row. See the [plugin README](plugins/dsh-tadween/README.md) for configuration.
+The Tidlly tools then appear as `mcp__tidlly__*` (`integrationList`, `integrationSchema`, `schedulePostTool`, ...). Self-hosted instances override `baseUrl` on the `tidlly` row. See the [plugin README](plugins/dsh-tidlly/README.md) for configuration.
 
 # Tidlly CLI
 
@@ -92,9 +90,9 @@ The Tidlly CLI provides a command-line interface to the Tidlly API, enabling dev
 ### From npm (Recommended)
 
 ```bash
-npm install -g tadween
+npm install -g tidlly
 # or
-pnpm install -g tadween
+pnpm install -g tidlly
 ```
 
 ---
@@ -106,36 +104,36 @@ pnpm install -g tadween
 Authenticate using the device flow — no client ID or secret needed:
 
 ```bash
-tadween auth:login
+tidlly auth:login
 ```
 
 This will:
 1. Display a one-time code in your terminal
 2. Open your browser to authorize
-3. Automatically save credentials to `~/.tadween/credentials.json`
+3. Automatically save credentials to `~/.tidlly/credentials.json`
 
 ```bash
 # Check current auth status (verifies credentials are still valid)
-tadween auth:status
+tidlly auth:status
 
 # Remove stored credentials
-tadween auth:logout
+tidlly auth:logout
 ```
 
 #### Self-Hosting the Auth Server
 
-By default, `tadween auth:login` uses the auth server at `cli-auth.tadween.app` (override with `--auth-server` or `TADWEEN_AUTH_SERVER`). If you want to self-host the OAuth2 device flow server, follow the guide in [`server/SERVER.md`](./server/SERVER.md).
+By default, `tidlly auth:login` uses the auth server at `cli-auth.tidlly.com` (override with `--auth-server` or `TIDLLY_AUTH_SERVER`). If you want to self-host the OAuth2 device flow server, follow the guide in [`server/SERVER.md`](./server/SERVER.md).
 
 ### Option 2: API Key
 
 ```bash
-export TADWEEN_API_KEY=your_api_key_here
+export TIDLLY_API_KEY=your_api_key_here
 ```
 
 **Optional:** Custom API endpoint
 
 ```bash
-export TADWEEN_API_URL=https://app.tidlly.com/api   # default; set it for a self-hosted instance
+export TIDLLY_API_URL=https://app.tidlly.com/api   # default; set it for a self-hosted instance
 ```
 
 > **Note:** OAuth2 credentials take priority over the API key when both are present.
@@ -148,30 +146,30 @@ export TADWEEN_API_URL=https://app.tidlly.com/api   # default; set it for a self
 
 **List all connected integrations**
 ```bash
-tadween integrations:list
-tadween integrations:list --group "customer-id"
+tidlly integrations:list
+tidlly integrations:list --group "customer-id"
 ```
 
 Returns integration IDs, provider names, and metadata. Use `--group` to return only the channels assigned to a specific group (customer).
 
 **List all groups (customers)**
 ```bash
-tadween integrations:groups
+tidlly integrations:groups
 ```
 
 Returns all groups (customers) for your organization as `{id, name}`. Use a group's `id` with `integrations:list --group` to filter channels.
 
 **Get integration settings schema**
 ```bash
-tadween integrations:settings <integration-id>
+tidlly integrations:settings <integration-id>
 ```
 
 Returns character limits, required settings, and available tools for fetching dynamic data.
 
 **Trigger integration tools**
 ```bash
-tadween integrations:trigger <integration-id> <method-name>
-tadween integrations:trigger <integration-id> <method-name> -d '{"key":"value"}'
+tidlly integrations:trigger <integration-id> <method-name>
+tidlly integrations:trigger <integration-id> <method-name> -d '{"key":"value"}'
 ```
 
 Fetch dynamic data like Reddit flairs, YouTube playlists, LinkedIn companies, etc.
@@ -179,13 +177,13 @@ Fetch dynamic data like Reddit flairs, YouTube playlists, LinkedIn companies, et
 **Examples:**
 ```bash
 # Get Reddit flairs
-tadween integrations:trigger reddit-123 getFlairs -d '{"subreddit":"programming"}'
+tidlly integrations:trigger reddit-123 getFlairs -d '{"subreddit":"programming"}'
 
 # Get YouTube playlists
-tadween integrations:trigger youtube-456 getPlaylists
+tidlly integrations:trigger youtube-456 getPlaylists
 
 # Get LinkedIn companies
-tadween integrations:trigger linkedin-789 getCompanies
+tidlly integrations:trigger linkedin-789 getCompanies
 ```
 
 ---
@@ -194,22 +192,22 @@ tadween integrations:trigger linkedin-789 getCompanies
 
 **Simple scheduled post**
 ```bash
-tadween posts:create -c "Content" -s "2024-12-31T12:00:00Z" -i "integration-id"
+tidlly posts:create -c "Content" -s "2024-12-31T12:00:00Z" -i "integration-id"
 ```
 
 **Draft post**
 ```bash
-tadween posts:create -c "Content" -s "2024-12-31T12:00:00Z" -t draft -i "integration-id"
+tidlly posts:create -c "Content" -s "2024-12-31T12:00:00Z" -t draft -i "integration-id"
 ```
 
 **Post with media**
 ```bash
-tadween posts:create -c "Content" -m "img1.jpg,img2.jpg" -s "2024-12-31T12:00:00Z" -i "integration-id"
+tidlly posts:create -c "Content" -m "img1.jpg,img2.jpg" -s "2024-12-31T12:00:00Z" -i "integration-id"
 ```
 
 **Post with comments** (each comment can have its own media)
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "Main post" -m "main.jpg" \
   -c "First comment" -m "comment1.jpg" \
   -c "Second comment" -m "comment2.jpg,comment3.jpg" \
@@ -219,12 +217,12 @@ tadween posts:create \
 
 **Multi-platform post**
 ```bash
-tadween posts:create -c "Content" -s "2024-12-31T12:00:00Z" -i "twitter-id,linkedin-id,facebook-id"
+tidlly posts:create -c "Content" -s "2024-12-31T12:00:00Z" -i "twitter-id,linkedin-id,facebook-id"
 ```
 
 **Platform-specific settings**
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "Content" \
   -s "2024-12-31T12:00:00Z" \
   --settings '{"subreddit":[{"value":{"subreddit":"programming","title":"Post Title","type":"text"}}]}' \
@@ -233,7 +231,7 @@ tadween posts:create \
 
 **Complex post from JSON file**
 ```bash
-tadween posts:create --json post.json
+tidlly posts:create --json post.json
 ```
 
 **Options:**
@@ -253,30 +251,30 @@ tadween posts:create --json post.json
 
 **List posts**
 ```bash
-tadween posts:list
-tadween posts:list --startDate "2024-01-01T00:00:00Z" --endDate "2024-12-31T23:59:59Z"
-tadween posts:list --customer "customer-id"
+tidlly posts:list
+tidlly posts:list --startDate "2024-01-01T00:00:00Z" --endDate "2024-12-31T23:59:59Z"
+tidlly posts:list --customer "customer-id"
 ```
 
 Defaults to last 30 days to next 30 days if dates not specified. Each returned post includes its current `settings` (returned as a JSON string — `JSON.parse` it). The intended workflow is `posts:list` (read current settings) → `posts:settings` (patch them).
 
 **Delete post**
 ```bash
-tadween posts:delete <post-id>
+tidlly posts:delete <post-id>
 ```
 
 **Change post status (draft ↔ schedule)**
 ```bash
-tadween posts:status <post-id> --status draft
-tadween posts:status <post-id> --status schedule
+tidlly posts:status <post-id> --status draft
+tidlly posts:status <post-id> --status schedule
 ```
 
 Move a scheduled post back to a draft, or promote a draft into the publishing queue. Switching to `draft` also terminates any workflow that's already running for the post, so it won't publish. Switching to `schedule` queues the post for publishing at its stored date.
 
 **Update a post's provider-specific settings**
 ```bash
-tadween posts:settings <post-id> --settings '{"content_posting_method":"DIRECT_POST"}'
-tadween posts:settings <post-id> --settings '{"subreddit":[{"value":{"subreddit":"/r/selfhosted","title":"My title","type":"self","is_flair_required":true}}]}'
+tidlly posts:settings <post-id> --settings '{"content_posting_method":"DIRECT_POST"}'
+tidlly posts:settings <post-id> --settings '{"subreddit":[{"value":{"subreddit":"/r/selfhosted","title":"My title","type":"self","is_flair_required":true}}]}'
 ```
 
 Patches a post's settings server-side. The backend **merges** the object — only the keys you pass change, everything else is preserved — so pass a partial object, not the full settings blob. Only **DRAFT/QUEUE** (unpublished) posts can be updated; published posts are rejected. Pass the **main post id**, not a comment id. Do **not** include `__type` — the backend adds it automatically from the integration.
@@ -287,16 +285,16 @@ Patches a post's settings server-side. The backend **merges** the object — onl
 
 **Get platform analytics**
 ```bash
-tadween analytics:platform <integration-id>
-tadween analytics:platform <integration-id> -d 30
+tidlly analytics:platform <integration-id>
+tidlly analytics:platform <integration-id> -d 30
 ```
 
 Returns metrics like followers, impressions, and engagement over time for a specific integration/channel. The `-d` flag specifies the number of days to look back (default: 7).
 
 **Get post analytics**
 ```bash
-tadween analytics:post <post-id>
-tadween analytics:post <post-id> -d 30
+tidlly analytics:post <post-id>
+tidlly analytics:post <post-id> -d 30
 ```
 
 Returns metrics like likes, comments, shares, and impressions for a specific published post.
@@ -305,13 +303,13 @@ Returns metrics like likes, comments, shares, and impressions for a specific pub
 
 ```bash
 # 1. List available content from the provider
-tadween posts:missing <post-id>
+tidlly posts:missing <post-id>
 
 # 2. Connect the correct content to the post
-tadween posts:connect <post-id> --release-id "7321456789012345678"
+tidlly posts:connect <post-id> --release-id "7321456789012345678"
 
 # 3. Analytics will now work
-tadween analytics:post <post-id>
+tidlly analytics:post <post-id>
 ```
 
 ---
@@ -322,14 +320,14 @@ Some platforms (e.g. TikTok) don't return a post ID immediately after publishing
 
 **List available content from the provider**
 ```bash
-tadween posts:missing <post-id>
+tidlly posts:missing <post-id>
 ```
 
 Returns an array of `{id, url}` items representing recent content from the provider. Returns an empty array if the provider doesn't support this feature.
 
 **Connect a post to its published content**
 ```bash
-tadween posts:connect <post-id> --release-id "<content-id>"
+tidlly posts:connect <post-id> --release-id "<content-id>"
 ```
 
 ---
@@ -338,7 +336,7 @@ tadween posts:connect <post-id> --release-id "<content-id>"
 
 **Upload file and get URL**
 ```bash
-tadween upload <file-path>
+tidlly upload <file-path>
 ```
 
 **⚠️ IMPORTANT: Upload Files Before Posting**
@@ -346,7 +344,7 @@ tadween upload <file-path>
 You **must** upload media files to Tidlly before using them in posts. Many platforms (especially TikTok, Instagram, and YouTube) require verified/trusted URLs and will reject external links.
 
 **Workflow:**
-1. Upload your file using `tadween upload`
+1. Upload your file using `tidlly upload`
 2. Extract the returned URL
 3. Use that URL in your post's `-m` parameter
 
@@ -357,11 +355,11 @@ You **must** upload media files to Tidlly before using them in posts. Many platf
 **Example:**
 ```bash
 # 1. Upload the file first
-RESULT=$(tadween upload video.mp4)
+RESULT=$(tidlly upload video.mp4)
 PATH=$(echo "$RESULT" | jq -r '.path')
 
 # 2. Use the Tidlly URL in your post
-tadween posts:create -c "Check out my video!" -s "2024-12-31T12:00:00Z" -m "$PATH" -i "tiktok-id"
+tidlly posts:create -c "Check out my video!" -s "2024-12-31T12:00:00Z" -m "$PATH" -i "tiktok-id"
 ```
 
 **Why this is required:**
@@ -377,8 +375,8 @@ Turn a long YouTube video into short vertical clips with burned-in captions. The
 
 **Start a clipping**
 ```bash
-tadween clipping:create "https://www.youtube.com/watch?v=VIDEO_ID"
-tadween clipping:create "https://www.youtube.com/watch?v=VIDEO_ID" -n 3 -f crop -i "tiktok-id,instagram-id"
+tidlly clipping:create "https://www.youtube.com/watch?v=VIDEO_ID"
+tidlly clipping:create "https://www.youtube.com/watch?v=VIDEO_ID" -n 3 -f crop -i "tiktok-id,instagram-id"
 ```
 
 | Option | Alias | Description |
@@ -391,15 +389,15 @@ Returns `{"id": "<clipping-id>"}` right away — clipping takes several minutes.
 
 **Check the status and get the clips**
 ```bash
-tadween clipping:status <clipping-id>
+tidlly clipping:status <clipping-id>
 ```
 
 The `status` moves through `analysing`, `transcribing` (only when the video has no usable captions), `picking` and `rendering`, and ends on `completed` or `failed`. When completed, every clip carries its `title`, `content`, hosted video `path` and `thumbnail`. When failed, `error` says why and the clipping minutes are given back.
 
 **List clippings**
 ```bash
-tadween clipping:list
-tadween clipping:list --page 2
+tidlly clipping:list
+tidlly clipping:list --page 2
 ```
 
 Clipping uses the clipping minutes of your subscription: one minute for every minute of the source video. Only one clipping runs at a time per account.
@@ -411,10 +409,10 @@ Clipping uses the clipping minutes of your subscription: one minute for every mi
 ### Reddit
 ```bash
 # Get available flairs
-tadween integrations:trigger reddit-id getFlairs -d '{"subreddit":"programming"}'
+tidlly integrations:trigger reddit-id getFlairs -d '{"subreddit":"programming"}'
 
 # Post with subreddit and flair
-tadween posts:create \
+tidlly posts:create \
   -c "Content" \
   -s "2024-12-31T12:00:00Z" \
   --settings '{"subreddit":[{"value":{"subreddit":"programming","title":"My Post","type":"text","is_flair_required":true,"flair":{"id":"flair-123","name":"Discussion"}}}]}' \
@@ -424,14 +422,14 @@ tadween posts:create \
 ### YouTube
 ```bash
 # Get playlists
-tadween integrations:trigger youtube-id getPlaylists
+tidlly integrations:trigger youtube-id getPlaylists
 
 # Upload video FIRST (required!)
-VIDEO=$(tadween upload video.mp4)
+VIDEO=$(tidlly upload video.mp4)
 VIDEO_URL=$(echo "$VIDEO" | jq -r '.path')
 
 # Post with uploaded video URL
-tadween posts:create \
+tidlly posts:create \
   -c "Video description" \
   -s "2024-12-31T12:00:00Z" \
   --settings '{"title":"Video Title","type":"public","tags":[{"value":"tech","label":"Tech"}],"playlistId":"playlist-id"}' \
@@ -442,11 +440,11 @@ tadween posts:create \
 ### TikTok
 ```bash
 # Upload video FIRST (TikTok only accepts verified URLs!)
-VIDEO=$(tadween upload video.mp4)
+VIDEO=$(tidlly upload video.mp4)
 VIDEO_URL=$(echo "$VIDEO" | jq -r '.path')
 
 # Post with uploaded video URL
-tadween posts:create \
+tidlly posts:create \
   -c "Video caption #fyp" \
   -s "2024-12-31T12:00:00Z" \
   --settings '{"privacy_level":"PUBLIC_TO_EVERYONE","duet":true,"stitch":true,"content_posting_method":"DIRECT_POST"}' \
@@ -457,10 +455,10 @@ tadween posts:create \
 ### LinkedIn
 ```bash
 # Get companies you can post to
-tadween integrations:trigger linkedin-id getCompanies
+tidlly integrations:trigger linkedin-id getCompanies
 
 # Post as company
-tadween posts:create \
+tidlly posts:create \
   -c "Company announcement" \
   -s "2024-12-31T12:00:00Z" \
   --settings '{"companyId":"company-123"}' \
@@ -470,7 +468,7 @@ tadween posts:create \
 ### X (Twitter)
 ```bash
 # Create thread
-tadween posts:create \
+tidlly posts:create \
   -c "Thread 1/3 🧵" \
   -c "Thread 2/3" \
   -c "Thread 3/3" \
@@ -479,7 +477,7 @@ tadween posts:create \
   -i "twitter-id"
 
 # With reply settings
-tadween posts:create \
+tidlly posts:create \
   -c "Tweet content" \
   -s "2024-12-31T12:00:00Z" \
   --settings '{"who_can_reply_post":"everyone"}' \
@@ -489,11 +487,11 @@ tadween posts:create \
 ### Instagram
 ```bash
 # Upload image FIRST (Instagram requires verified URLs!)
-IMAGE=$(tadween upload image.jpg)
+IMAGE=$(tidlly upload image.jpg)
 IMAGE_URL=$(echo "$IMAGE" | jq -r '.path')
 
 # Regular post
-tadween posts:create \
+tidlly posts:create \
   -c "Caption #hashtag" \
   -s "2024-12-31T12:00:00Z" \
   --settings '{"post_type":"post"}' \
@@ -501,10 +499,10 @@ tadween posts:create \
   -i "instagram-id"
 
 # Story (upload first)
-STORY=$(tadween upload story.jpg)
+STORY=$(tidlly upload story.jpg)
 STORY_URL=$(echo "$STORY" | jq -r '.path')
 
-tadween posts:create \
+tidlly posts:create \
   -c "" \
   -s "2024-12-31T12:00:00Z" \
   --settings '{"post_type":"story"}' \
@@ -533,7 +531,7 @@ This allows AI agents to adapt to different platforms without hardcoded knowledg
 For complex posts with multiple platforms and settings:
 
 ```bash
-tadween posts:create --json complex-post.json
+tidlly posts:create --json complex-post.json
 ```
 
 JSON structure:
@@ -571,7 +569,7 @@ JSON structure:
 Every command outputs JSON for easy parsing:
 
 ```bash
-INTEGRATIONS=$(tadween integrations:list | jq -r '.')
+INTEGRATIONS=$(tidlly integrations:list | jq -r '.')
 REDDIT_ID=$(echo "$INTEGRATIONS" | jq -r '.[] | select(.identifier=="reddit") | .id')
 ```
 
@@ -583,7 +581,7 @@ Comments are automatically converted to threads/replies based on platform:
 - **Instagram**: First comment
 
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "Main post" \
   -c "Comment 1" \
   -c "Comment 2" \
@@ -597,11 +595,11 @@ tadween posts:create \
 ### Reddit Post with Flair
 ```bash
 #!/bin/bash
-REDDIT_ID=$(tadween integrations:list | jq -r '.[] | select(.identifier=="reddit") | .id')
-FLAIRS=$(tadween integrations:trigger "$REDDIT_ID" getFlairs -d '{"subreddit":"programming"}')
+REDDIT_ID=$(tidlly integrations:list | jq -r '.[] | select(.identifier=="reddit") | .id')
+FLAIRS=$(tidlly integrations:trigger "$REDDIT_ID" getFlairs -d '{"subreddit":"programming"}')
 FLAIR_ID=$(echo "$FLAIRS" | jq -r '.output[0].id')
 
-tadween posts:create \
+tidlly posts:create \
   -c "My post content" \
   -s "2024-12-31T12:00:00Z" \
   --settings "{\"subreddit\":[{\"value\":{\"subreddit\":\"programming\",\"title\":\"Post Title\",\"type\":\"text\",\"is_flair_required\":true,\"flair\":{\"id\":\"$FLAIR_ID\",\"name\":\"Discussion\"}}}]}" \
@@ -611,10 +609,10 @@ tadween posts:create \
 ### YouTube Video Upload
 ```bash
 #!/bin/bash
-VIDEO=$(tadween upload video.mp4)
+VIDEO=$(tidlly upload video.mp4)
 VIDEO_PATH=$(echo "$VIDEO" | jq -r '.path')
 
-tadween posts:create \
+tidlly posts:create \
   -c "Video description..." \
   -s "2024-12-31T12:00:00Z" \
   --settings '{"title":"My Video","type":"public","tags":[{"value":"tech","label":"Tech"}]}' \
@@ -625,7 +623,7 @@ tadween posts:create \
 ### Multi-Platform Campaign
 ```bash
 #!/bin/bash
-tadween posts:create \
+tidlly posts:create \
   -c "Same content everywhere" \
   -s "2024-12-31T12:00:00Z" \
   -m "image.jpg" \
@@ -639,7 +637,7 @@ DATES=("2024-02-14T09:00:00Z" "2024-02-15T09:00:00Z" "2024-02-16T09:00:00Z")
 CONTENT=("Monday motivation 💪" "Tuesday tips 💡" "Wednesday wisdom 🧠")
 
 for i in "${!DATES[@]}"; do
-  tadween posts:create \
+  tidlly posts:create \
     -c "${CONTENT[$i]}" \
     -s "${DATES[$i]}" \
     -i "twitter-id"
@@ -698,11 +696,13 @@ The CLI interacts with these Tidlly API endpoints:
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `TADWEEN_API_KEY` | No* | - | Your Tidlly API key |
-| `TADWEEN_API_URL` | No | `https://app.tidlly.com/api` | Custom API endpoint |
-| `TADWEEN_AUTH_SERVER` | No | `https://cli-auth.tadween.app` | Custom auth server URL |
+| `TIDLLY_API_KEY` | No* | - | Your Tidlly API key |
+| `TIDLLY_API_URL` | No | `https://app.tidlly.com/api` | Custom API endpoint |
+| `TIDLLY_AUTH_SERVER` | No | `https://cli-auth.tidlly.com` | Custom auth server URL |
 
-*Either OAuth2 (via `tadween auth:login`) or `TADWEEN_API_KEY` is required.
+*Either OAuth2 (via `tidlly auth:login`) or `TIDLLY_API_KEY` is required.
+
+This tool used to be called Tadween. If you still have `TADWEEN_*` variables or a `~/.tadween/credentials.json` file, the CLI reads them when the `TIDLLY_*` ones or `~/.tidlly` are missing. `tidlly auth:logout` removes both credential files.
 
 ---
 
@@ -717,7 +717,7 @@ The CLI provides clear error messages with exit codes:
 
 | Error | Solution |
 |-------|----------|
-| `Not authenticated` | Run `tadween auth:login` or set `TADWEEN_API_KEY` |
+| `Not authenticated` | Run `tidlly auth:login` or set `TIDLLY_API_KEY` |
 | `Integration not found` | Run `integrations:list` to get valid IDs |
 | `startDate/endDate required` | Use ISO 8601 format: `"2024-12-31T12:00:00Z"` |
 | `Invalid settings` | Check `integrations:settings` for required fields |
@@ -776,46 +776,46 @@ Output in `dist/`:
 
 ```bash
 # Authentication
-tadween auth:login                                              # OAuth2 device flow
-tadween auth:status                                             # Check auth
-tadween auth:logout                                             # Remove credentials
-export TADWEEN_API_KEY=your_key                                 # Or use API key
+tidlly auth:login                                              # OAuth2 device flow
+tidlly auth:status                                             # Check auth
+tidlly auth:logout                                             # Remove credentials
+export TIDLLY_API_KEY=your_key                                 # Or use API key
 
 # Discovery
-tadween integrations:list                           # List integrations
-tadween integrations:list --group "<group-id>"      # List integrations in a group
-tadween integrations:groups                         # List groups (customers)
-tadween integrations:settings <id>                  # Get settings
-tadween integrations:trigger <id> <method> -d '{}'  # Fetch data
+tidlly integrations:list                           # List integrations
+tidlly integrations:list --group "<group-id>"      # List integrations in a group
+tidlly integrations:groups                         # List groups (customers)
+tidlly integrations:settings <id>                  # Get settings
+tidlly integrations:trigger <id> <method> -d '{}'  # Fetch data
 
 # Posting (date is required)
-tadween posts:create -c "text" -s "2024-12-31T12:00:00Z" -i "id"                    # Simple
-tadween posts:create -c "text" -s "2024-12-31T12:00:00Z" -t draft -i "id"          # Draft
-tadween posts:create -c "text" -m "img.jpg" -s "2024-12-31T12:00:00Z" -i "id"      # With media
-tadween posts:create -c "main" -c "comment" -s "2024-12-31T12:00:00Z" -i "id"      # With comment
-tadween posts:create -c "text" -s "2024-12-31T12:00:00Z" --settings '{}' -i "id"   # Platform-specific
-tadween posts:create --json file.json                                               # Complex
+tidlly posts:create -c "text" -s "2024-12-31T12:00:00Z" -i "id"                    # Simple
+tidlly posts:create -c "text" -s "2024-12-31T12:00:00Z" -t draft -i "id"          # Draft
+tidlly posts:create -c "text" -m "img.jpg" -s "2024-12-31T12:00:00Z" -i "id"      # With media
+tidlly posts:create -c "main" -c "comment" -s "2024-12-31T12:00:00Z" -i "id"      # With comment
+tidlly posts:create -c "text" -s "2024-12-31T12:00:00Z" --settings '{}' -i "id"   # Platform-specific
+tidlly posts:create --json file.json                                               # Complex
 
 # Management
-tadween posts:list                                  # List posts
-tadween posts:delete <id>                          # Delete post
-tadween posts:status <id> --status draft           # Move to draft (stops workflow)
-tadween posts:status <id> --status schedule        # Queue draft for publishing
-tadween posts:settings <id> --settings '{}'        # Patch a post's settings (merged; DRAFT/QUEUE only)
-tadween upload <file>                              # Upload media
+tidlly posts:list                                  # List posts
+tidlly posts:delete <id>                          # Delete post
+tidlly posts:status <id> --status draft           # Move to draft (stops workflow)
+tidlly posts:status <id> --status schedule        # Queue draft for publishing
+tidlly posts:settings <id> --settings '{}'        # Patch a post's settings (merged; DRAFT/QUEUE only)
+tidlly upload <file>                              # Upload media
 
 # Analytics
-tadween analytics:platform <id>                    # Platform analytics (7 days)
-tadween analytics:platform <id> -d 30             # Platform analytics (30 days)
-tadween analytics:post <id>                        # Post analytics (7 days)
-tadween analytics:post <id> -d 30                 # Post analytics (30 days)
+tidlly analytics:platform <id>                    # Platform analytics (7 days)
+tidlly analytics:platform <id> -d 30             # Platform analytics (30 days)
+tidlly analytics:post <id>                        # Post analytics (7 days)
+tidlly analytics:post <id> -d 30                 # Post analytics (30 days)
 # If analytics:post returns {"missing": true}, resolve it:
-tadween posts:missing <id>                         # List provider content
-tadween posts:connect <id> --release-id "<rid>"    # Connect content to post
+tidlly posts:missing <id>                         # List provider content
+tidlly posts:connect <id> --release-id "<rid>"    # Connect content to post
 
 # Help
-tadween --help                                     # Show help
-tadween posts:create --help                        # Command help
+tidlly --help                                     # Show help
+tidlly posts:create --help                        # Command help
 ```
 
 ---
@@ -825,7 +825,7 @@ tadween posts:create --help                        # Command help
 Issues and pull requests: [tidlly/tidlly-agent](https://github.com/tidlly/tidlly-agent).
 
 1. Fork the repository
-2. Create a feature branch from `tadween`
+2. Create a feature branch from `tidlly`
 3. Make your changes in `src/`
 4. Build: `pnpm run build`
 5. Submit a pull request

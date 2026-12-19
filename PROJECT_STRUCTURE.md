@@ -82,9 +82,9 @@ apps/cli/
 ### Configuration Files
 
 #### `package.json`
-- Package name: `tadween`
+- Package name: `tidlly`
 - Version: `1.0.0`
-- Executable bin: `tadween` → `dist/index.js`
+- Executable bin: `tidlly` → `dist/index.js`
 - Scripts: `dev`, `build`, `start`, `publish`
 - Repository and metadata information
 
@@ -213,8 +213,8 @@ Output to console
 
 | Variable | Required | Default | Usage |
 |----------|----------|---------|-------|
-| `TADWEEN_API_KEY` | ✅ Yes | - | Authentication token |
-| `TADWEEN_API_URL` | ❌ No | `https://app.tidlly.com/api` | Custom API endpoint |
+| `TIDLLY_API_KEY` | ✅ Yes | - | Authentication token |
+| `TIDLLY_API_URL` | ❌ No | `https://app.tidlly.com/api` | Custom API endpoint |
 
 ## Dependencies
 
@@ -295,7 +295,7 @@ node dist/index.js --help
 node dist/index.js posts:list
 
 # Test with API key (requires valid key)
-TADWEEN_API_KEY=test node dist/index.js integrations:list
+TIDLLY_API_KEY=test node dist/index.js integrations:list
 ```
 
 ### Automated Testing (Future)
@@ -313,7 +313,7 @@ TADWEEN_API_KEY=test node dist/index.js integrations:list
 
 2. **Features**
    - Interactive mode
-   - Config file support (~/.tadweenrc)
+   - Config file support (~/.tidllyrc)
    - Output formatting (JSON, table, CSV)
    - Verbose/debug mode
    - Batch operations from file

@@ -32,12 +32,12 @@ CLI                        Auth Server                    Tidlly
 | Variable | Required | Default                       | Description |
 |----------|----------|-------------------------------|-------------|
 | `DATABASE_URL` | Yes | -                             | Postgres connection string |
-| `TADWEEN_OAUTH_CLIENT_ID` | Yes | -                             | OAuth app client ID from Tidlly |
-| `TADWEEN_OAUTH_CLIENT_SECRET` | Yes | -                             | OAuth app client secret from Tidlly |
+| `TIDLLY_OAUTH_CLIENT_ID` | Yes | -                             | OAuth app client ID from Tidlly |
+| `TIDLLY_OAUTH_CLIENT_SECRET` | Yes | -                             | OAuth app client secret from Tidlly |
 | `PORT` | No | `3111`                        | Server port |
 | `SERVER_URL` | No | `http://localhost:{PORT}`     | Public URL of this server (used for generating links) |
-| `TADWEEN_FRONTEND_URL` | No | `https://app.tidlly.com` | Tidlly frontend URL for OAuth redirects |
-| `TADWEEN_API_URL` | No | `https://app.tidlly.com/api`      | Tidlly API URL for token exchange |
+| `TIDLLY_FRONTEND_URL` | No | `https://app.tidlly.com` | Tidlly frontend URL for OAuth redirects |
+| `TIDLLY_API_URL` | No | `https://app.tidlly.com/api`      | Tidlly API URL for token exchange |
 
 ## Setup
 
@@ -56,10 +56,10 @@ Create a database. The server auto-creates the `device_requests` table on startu
 ### 3. Configure environment
 
 ```bash
-export DATABASE_URL="postgresql://user:password@localhost:5432/tadween_auth"
-export TADWEEN_OAUTH_CLIENT_ID="pca_xxx"
-export TADWEEN_OAUTH_CLIENT_SECRET="pcs_xxx"
-export SERVER_URL="https://cli-auth.tadween.app"
+export DATABASE_URL="postgresql://user:password@localhost:5432/tidlly_auth"
+export TIDLLY_OAUTH_CLIENT_ID="pca_xxx"
+export TIDLLY_OAUTH_CLIENT_SECRET="pcs_xxx"
+export SERVER_URL="https://cli-auth.tidlly.com"
 ```
 
 ### 4. Run

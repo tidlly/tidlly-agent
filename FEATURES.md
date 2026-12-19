@@ -39,13 +39,13 @@ For quick, simple posts:
 
 ```bash
 # Single post
-tadween posts:create -c "Hello!" -i "twitter-123"
+tidlly posts:create -c "Hello!" -i "twitter-123"
 
 # With multiple images
-tadween posts:create -c "Post" --image "img1.jpg,img2.jpg,img3.jpg" -i "twitter-123"
+tidlly posts:create -c "Post" --image "img1.jpg,img2.jpg,img3.jpg" -i "twitter-123"
 
 # With comments (no custom media per comment)
-tadween posts:create -c "Main" --comments "Comment 1;Comment 2" -i "twitter-123"
+tidlly posts:create -c "Main" --comments "Comment 1;Comment 2" -i "twitter-123"
 ```
 
 **Limitations of Simple Mode:**
@@ -58,7 +58,7 @@ tadween posts:create -c "Main" --comments "Comment 1;Comment 2" -i "twitter-123"
 For complex posts with comments that have their own media:
 
 ```bash
-tadween posts:create --json complex-post.json
+tidlly posts:create --json complex-post.json
 ```
 
 **Capabilities:**

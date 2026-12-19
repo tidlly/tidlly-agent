@@ -1,12 +1,12 @@
 /**
- * dsh-tadween provider plugin.
+ * dsh-tidlly provider plugin.
  *
- * Provides the `tadween` service so the bundle's cordis.patch.yml can point one
+ * Provides the `tidlly` service so the bundle's tidlly.cordis.yml can point one
  * `@deepseek-ai/dsh-mcp-client` row at the Tidlly MCP server without putting
- * the API key in configuration: the mcp-client row injects `tadween` and reads
- * `ctx.tadween.url` / `ctx.tadween.headers` in its `!!js` config.
+ * the API key in configuration: the mcp-client row injects `tidlly` and reads
+ * `ctx.tidlly.url` / `ctx.tidlly.headers` in its `!!js` config.
  *
- * It also registers the `tadween` skill on `ctx.skills` (when a skills service
+ * It also registers the `tidlly` skill on `ctx.skills` (when a skills service
  * is mounted) so the agent knows the integrationList → integrationSchema →
  * schedulePostTool workflow and the HTML content rules.
  *
@@ -17,22 +17,22 @@ import z from '@deepseek-ai/schemastery'
 import { SKILL_CONTENT, SKILL_DESCRIPTION, SKILL_NAME } from './skill.js'
 
 /** Stable Cordis plugin name. */
-export const name = 'dsh-tadween'
+export const name = 'dsh-tidlly'
 
 /** Service provided by this plugin and injected by the mcp-client row. */
-export const TADWEEN_SERVICE = 'tadween'
+export const TIDLLY_SERVICE = 'tidlly'
 
 /** Default Tidlly host; self-hosted instances override `baseUrl`. */
 export const DEFAULT_BASE_URL = 'https://app.tidlly.com'
 
 export const Config = z.object({
   /** Environment variable that holds the Tidlly API key. */
-  apiKeyEnv: z.string().default('TADWEEN_API_KEY'),
+  apiKeyEnv: z.string().default('TIDLLY_API_KEY'),
   /** Inline API key. Prefer `apiKeyEnv`; this exists for patch-level overrides. */
   apiKey: z.string().role('secret').default(''),
   /** Tidlly host. The MCP endpoint is `<baseUrl>/mcp`. */
   baseUrl: z.string().default(DEFAULT_BASE_URL),
-  /** Register the `tadween` workflow skill on `ctx.skills`. */
+  /** Register the `tidlly` workflow skill on `ctx.skills`. */
   skill: z.boolean().default(true),
 })
 
@@ -46,7 +46,11 @@ export const Config = z.object({
 export function resolveConnection(config, env = process.env) {
   const base = String(config?.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '')
   const url = base.endsWith('/mcp') ? base : `${base}/mcp`
-  const envName = String(config?.apiKeyEnv || 'TADWEEN_API_KEY')
+  let envName = String(config?.apiKeyEnv || 'TIDLLY_API_KEY')
+  // Setups made before the rename still use TADWEEN_API_KEY.
+  if (envName === 'TIDLLY_API_KEY' && !String(env[envName] || '').trim() && String(env.TADWEEN_API_KEY || '').trim()) {
+    envName = 'TADWEEN_API_KEY'
+  }
   const inline = String(config?.apiKey || '').trim()
   const fromEnv = String(env[envName] || '').trim()
   const key = inline || fromEnv
@@ -69,18 +73,18 @@ export function apply(ctx, config) {
   const log = ctx.logger ?? console
 
   if (conn.configured) {
-    log.info?.(`dsh-tadween: Tidlly MCP endpoint ${conn.url} (key from ${conn.source})`)
+    log.info?.(`dsh-tidlly: Tidlly MCP endpoint ${conn.url} (key from ${conn.source})`)
   } else {
     log.warn?.(
-      `dsh-tadween: no Tidlly API key found. Set ${cfg.apiKeyEnv} (Tidlly → Settings → API & MCP) ` +
-        `or \`apiKey\` on the \`tadween\` row; the tadween-mcp row will connect to ${conn.url} without credentials and register no tools.`,
+      `dsh-tidlly: no Tidlly API key found. Set ${cfg.apiKeyEnv} (Tidlly → Settings → API & MCP) ` +
+        `or \`apiKey\` on the \`tidlly\` row; the mcp-tidlly row will connect to ${conn.url} without credentials and register no tools.`,
     )
   }
 
   // Plain, unfrozen values on purpose: the mcp-client row validates the
   // interpolated `headers` with schemastery, which rejects frozen objects.
   // The getter hands every evaluation its own copy.
-  ctx.provide(TADWEEN_SERVICE, {
+  ctx.provide(TIDLLY_SERVICE, {
     url: conn.url,
     get headers() {
       return { ...conn.headers }

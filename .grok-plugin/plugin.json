@@ -1,5 +1,5 @@
 {
-  "name": "tadween",
+  "name": "tidlly",
   "version": "1.0.0",
   "description": "Tidlly social media automation. Schedule posts, manage integrations, upload media, and track analytics across 28+ platforms including X, LinkedIn, Reddit, YouTube, TikTok, and Instagram.",
   "author": {
@@ -12,18 +12,17 @@
   "logo": "assets/logo.svg",
   "keywords": [
     "tidlly",
-    "tadween",
-    "tadween cli",
+    "tidlly cli",
     "social media scheduler",
     "social media agentic scheduler",
     "schedule social media posts",
     "social media automation"
   ],
   "skills": [
-    "./skills/tadween"
+    "./skills/tidlly"
   ],
   "mcpServers": {
-    "tadween": {
+    "tidlly": {
       "type": "http",
       "url": "https://app.tidlly.com/mcp-oauth-dynamic",
       "note": "Official Tidlly MCP server (hosted, streamable HTTP). Authorizes via OAuth on first connection. The agent is prompted to sign in to Tidlly, with no token or local install required. Lets the agent manage your social media posts"

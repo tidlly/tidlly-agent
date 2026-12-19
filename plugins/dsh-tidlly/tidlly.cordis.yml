@@ -1,0 +1,38 @@
+# Patch layer contributed by the dsh-tidlly bundle.
+#
+# Two rows:
+#   1. `tidlly`      - this package's provider plugin. Reads the Tidlly API key
+#                      (TIDLLY_API_KEY by default), exposes `ctx.tidlly` with the
+#                      MCP endpoint URL and auth headers, and registers the
+#                      `tidlly` skill that teaches the agent the posting workflow.
+#   2. `mcp-tidlly`  - one @deepseek-ai/dsh-mcp-client instance that connects to
+#                      the Tidlly MCP server over streamable HTTP and registers
+#                      its tools as mcp__tidlly__* (integrationList,
+#                      integrationSchema, schedulePostTool, ...).
+#
+# Configuration (override the `tidlly` row in your profile's cordis.patch.yml):
+#   apiKeyEnv  - env var holding the Tidlly API key (default: TIDLLY_API_KEY)
+#   apiKey     - inline key; prefer the env var or a .env file in $DSH_HOME
+#   baseUrl    - Tidlly host (default: https://app.tidlly.com; self-hosted
+#                instances use their own backend URL)
+#   skill      - register the `tidlly` workflow skill (default: true)
+- insert:
+    - id: tidlly
+      name: dsh-tidlly
+      config:
+        apiKeyEnv: TIDLLY_API_KEY
+        baseUrl: https://app.tidlly.com
+    - id: mcp-tidlly
+      name: '@deepseek-ai/dsh-mcp-client'
+      inject: [tidlly]
+      config:
+        transport: streamable-http
+        serverName: tidlly
+        url: !!js ctx.tidlly.url
+        headers: !!js ctx.tidlly.headers
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 2000
+          maxDelayMs: 30000
+          maxAttempts: 10

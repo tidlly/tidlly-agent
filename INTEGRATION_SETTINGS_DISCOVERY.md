@@ -9,7 +9,7 @@ Get the settings schema, validation rules, and maximum character limits for any 
 ## Usage
 
 ```bash
-tadween integrations:settings <integration-id>
+tidlly integrations:settings <integration-id>
 ```
 
 ## What It Returns
@@ -40,7 +40,7 @@ tadween integrations:settings <integration-id>
 ### 1. List Your Integrations
 
 ```bash
-tadween integrations:list
+tidlly integrations:list
 ```
 
 Output:
@@ -70,7 +70,7 @@ Output:
 ### 2. Get Settings for Specific Integration
 
 ```bash
-tadween integrations:settings reddit-abc123
+tidlly integrations:settings reddit-abc123
 ```
 
 Output:
@@ -132,7 +132,7 @@ Output:
 Now you know what settings are available and required!
 
 ```bash
-tadween posts:create \
+tidlly posts:create \
   -c "My post content" \
   -p reddit \
   --settings '{
@@ -154,7 +154,7 @@ tadween posts:create \
 ### Reddit
 
 ```bash
-tadween integrations:settings reddit-abc123
+tidlly integrations:settings reddit-abc123
 ```
 
 Returns:
@@ -165,7 +165,7 @@ Returns:
 ### YouTube
 
 ```bash
-tadween integrations:settings youtube-def456
+tidlly integrations:settings youtube-def456
 ```
 
 Returns:
@@ -176,7 +176,7 @@ Returns:
 ### X (Twitter)
 
 ```bash
-tadween integrations:settings twitter-ghi789
+tidlly integrations:settings twitter-ghi789
 ```
 
 Returns:
@@ -187,7 +187,7 @@ Returns:
 ### LinkedIn
 
 ```bash
-tadween integrations:settings linkedin-jkl012
+tidlly integrations:settings linkedin-jkl012
 ```
 
 Returns:
@@ -197,7 +197,7 @@ Returns:
 ### TikTok
 
 ```bash
-tadween integrations:settings tiktok-mno345
+tidlly integrations:settings tiktok-mno345
 ```
 
 Returns:
@@ -210,7 +210,7 @@ Returns:
 ### Instagram
 
 ```bash
-tadween integrations:settings instagram-pqr678
+tidlly integrations:settings instagram-pqr678
 ```
 
 Returns:
@@ -223,7 +223,7 @@ Returns:
 Some platforms don't require specific settings:
 
 ```bash
-tadween integrations:settings threads-stu901
+tidlly integrations:settings threads-stu901
 ```
 
 Returns:
@@ -252,10 +252,10 @@ Find out what settings are available before posting:
 
 ```bash
 # What settings does YouTube support?
-tadween integrations:settings youtube-123
+tidlly integrations:settings youtube-123
 
 # What settings does Reddit support?
-tadween integrations:settings reddit-456
+tidlly integrations:settings reddit-456
 ```
 
 ### 2. Validation
@@ -263,7 +263,7 @@ tadween integrations:settings reddit-456
 Check maximum character limits:
 
 ```bash
-tadween integrations:settings twitter-789 | jq '.output.maxLength'
+tidlly integrations:settings twitter-789 | jq '.output.maxLength'
 # Output: 280
 ```
 
@@ -277,7 +277,7 @@ AI agents can call this endpoint to:
 ```bash
 # Get settings schema
 INTEGRATION_ID="your-integration-id"
-SETTINGS=$(tadween integrations:settings "$INTEGRATION_ID")
+SETTINGS=$(tidlly integrations:settings "$INTEGRATION_ID")
 
 # Extract max length
 MAX_LENGTH=$(echo "$SETTINGS" | jq '.output.maxLength')
@@ -298,10 +298,10 @@ Use the schema to generate UI forms:
 
 ```bash
 # Inspect the settings schema for form generation
-tadween integrations:settings reddit-123 | jq '.output.settings'
+tidlly integrations:settings reddit-123 | jq '.output.settings'
 
 # Extract specific field properties
-tadween integrations:settings reddit-123 \
+tidlly integrations:settings reddit-123 \
   | jq '.output.settings.properties.subreddit.items.properties.value.properties'
 # → subreddit (text, minLength: 2)
 # → title (text, minLength: 2)
@@ -315,23 +315,23 @@ Complete workflow for posting with correct settings:
 
 ```bash
 #!/bin/bash
-export TADWEEN_API_KEY=your_key
+export TIDLLY_API_KEY=your_key
 
 # 1. List integrations
 echo "📋 Available integrations:"
-tadween integrations:list
+tidlly integrations:list
 
 # 2. Get settings for Reddit
 echo ""
 echo "⚙️  Reddit settings:"
-SETTINGS=$(tadween integrations:settings reddit-123)
+SETTINGS=$(tidlly integrations:settings reddit-123)
 echo $SETTINGS | jq '.output.maxLength'
 echo $SETTINGS | jq '.output.settings'
 
 # 3. Create post with correct settings
 echo ""
 echo "📝 Creating post..."
-tadween posts:create \
+tidlly posts:create \
   -c "My post content" \
   -p reddit \
   --settings '{
@@ -370,15 +370,15 @@ Returns:
 ### Integration Not Found
 
 ```bash
-tadween integrations:settings invalid-id
+tidlly integrations:settings invalid-id
 # ❌ Failed to get integration settings: Integration not found
 ```
 
 ### API Key Not Set
 
 ```bash
-tadween integrations:settings reddit-123
-# ❌ Error: TADWEEN_API_KEY environment variable is required
+tidlly integrations:settings reddit-123
+# ❌ Error: TIDLLY_API_KEY environment variable is required
 ```
 
 ## Tips
@@ -403,7 +403,7 @@ tadween integrations:settings reddit-123
 
 ```bash
 # Discover settings programmatically
-tadween integrations:settings reddit-123
+tidlly integrations:settings reddit-123
 
 # See exactly what's required and optional
 # Know the exact character limits

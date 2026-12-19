@@ -6,15 +6,17 @@ import pg from 'pg';
 
 // --- Configuration ---
 const PORT = parseInt(process.env.PORT || '3111', 10);
-const CLIENT_ID = process.env.TADWEEN_OAUTH_CLIENT_ID!;
-const CLIENT_SECRET = process.env.TADWEEN_OAUTH_CLIENT_SECRET!;
-const FRONTEND_URL = process.env.TADWEEN_FRONTEND_URL || 'https://app.tidlly.com';
-const API_URL = process.env.TADWEEN_API_URL || 'https://app.tidlly.com/api';
+// TIDLLY_* first; the older TADWEEN_* names still work.
+const env = (name: string) => process.env[`TIDLLY_${name}`] || process.env[`TADWEEN_${name}`];
+const CLIENT_ID = env('OAUTH_CLIENT_ID')!;
+const CLIENT_SECRET = env('OAUTH_CLIENT_SECRET')!;
+const FRONTEND_URL = env('FRONTEND_URL') || 'https://app.tidlly.com';
+const API_URL = env('API_URL') || 'https://app.tidlly.com/api';
 const SERVER_URL = process.env.SERVER_URL || `http://localhost:${PORT}`;
 const DATABASE_URL = process.env.DATABASE_URL!;
 
 if (!CLIENT_ID || !CLIENT_SECRET) {
-  console.error('TADWEEN_OAUTH_CLIENT_ID and TADWEEN_OAUTH_CLIENT_SECRET are required');
+  console.error('TIDLLY_OAUTH_CLIENT_ID and TIDLLY_OAUTH_CLIENT_SECRET are required');
   process.exit(1);
 }
 

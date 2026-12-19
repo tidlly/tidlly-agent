@@ -27,18 +27,18 @@ cd apps/cli
 # Link globally
 pnpm link --global
 
-# Now you can use 'tadween' anywhere
-tadween --help
+# Now you can use 'tidlly' anywhere
+tidlly --help
 ```
 
 ### From npm (Coming Soon)
 
 ```bash
 # Once published
-npm install -g tadween
+npm install -g tidlly
 
 # Or with pnpm
-pnpm add -g tadween
+pnpm add -g tidlly
 ```
 
 ## Setup
@@ -53,27 +53,27 @@ pnpm add -g tadween
 
 ```bash
 # Bash/Zsh
-export TADWEEN_API_KEY=your_api_key_here
+export TIDLLY_API_KEY=your_api_key_here
 
 # Fish
-set -x TADWEEN_API_KEY your_api_key_here
+set -x TIDLLY_API_KEY your_api_key_here
 
 # PowerShell
-$env:TADWEEN_API_KEY="your_api_key_here"
+$env:TIDLLY_API_KEY="your_api_key_here"
 ```
 
 To make it permanent, add it to your shell profile:
 
 ```bash
 # ~/.bashrc or ~/.zshrc
-echo 'export TADWEEN_API_KEY=your_api_key_here' >> ~/.bashrc
+echo 'export TIDLLY_API_KEY=your_api_key_here' >> ~/.bashrc
 source ~/.bashrc
 ```
 
 ### 3. Verify Installation
 
 ```bash
-tadween --help
+tidlly --help
 ```
 
 ## Basic Commands
@@ -82,23 +82,23 @@ tadween --help
 
 ```bash
 # Simple post
-tadween posts:create -c "Hello World!" -i "twitter-123"
+tidlly posts:create -c "Hello World!" -i "twitter-123"
 
 # Post with multiple images
-tadween posts:create \
+tidlly posts:create \
   -c "Check these out!" \
   -m "img1.jpg,img2.jpg" \
   -i "twitter-123"
 
 # Post with comments (each can have different media!)
-tadween posts:create \
+tidlly posts:create \
   -c "Main post" -m "main.jpg" \
   -c "First comment" -m "comment1.jpg" \
   -c "Second comment" -m "comment2.jpg" \
   -i "twitter-123"
 
 # Scheduled post
-tadween posts:create \
+tidlly posts:create \
   -c "Future post" \
   -s "2024-12-31T12:00:00Z" \
   -i "twitter-123"
@@ -108,37 +108,37 @@ tadween posts:create \
 
 ```bash
 # List all posts
-tadween posts:list
+tidlly posts:list
 
 # With pagination
-tadween posts:list -p 2 -l 20
+tidlly posts:list -p 2 -l 20
 
 # Search
-tadween posts:list -s "keyword"
+tidlly posts:list -s "keyword"
 ```
 
 ### Delete a Post
 
 ```bash
-tadween posts:delete abc123xyz
+tidlly posts:delete abc123xyz
 ```
 
 ### List Integrations
 
 ```bash
-tadween integrations:list
+tidlly integrations:list
 ```
 
 ### Upload Media
 
 ```bash
-tadween upload ./path/to/image.png
+tidlly upload ./path/to/image.png
 ```
 
 ### List Uploaded Media
 
 ```bash
-tadween media:list --search banner
+tidlly media:list --search banner
 ```
 
 ## Common Workflows
@@ -147,7 +147,7 @@ tadween media:list --search banner
 
 ```bash
 # See all your connected social media accounts
-tadween integrations:list
+tidlly integrations:list
 ```
 
 The output will show integration IDs like:
@@ -162,7 +162,7 @@ The output will show integration IDs like:
 
 ```bash
 # Use the integration IDs from step 1
-tadween posts:create \
+tidlly posts:create \
   -c "Posting to multiple platforms!" \
   -i "twitter-123,linkedin-456,facebook-789"
 ```
@@ -171,23 +171,23 @@ tadween posts:create \
 
 ```bash
 # Morning post
-tadween posts:create -c "Good morning!" -s "2024-01-15T09:00:00Z"
+tidlly posts:create -c "Good morning!" -s "2024-01-15T09:00:00Z"
 
 # Afternoon post
-tadween posts:create -c "Lunch time update!" -s "2024-01-15T12:00:00Z"
+tidlly posts:create -c "Lunch time update!" -s "2024-01-15T12:00:00Z"
 
 # Evening post
-tadween posts:create -c "Good night!" -s "2024-01-15T20:00:00Z"
+tidlly posts:create -c "Good night!" -s "2024-01-15T20:00:00Z"
 ```
 
 ### 4. Upload and Post Image
 
 ```bash
 # First upload the image
-tadween upload ./my-image.png
+tidlly upload ./my-image.png
 
 # Copy the URL from the response, then create post
-tadween posts:create -c "Check out this image!" --image "url-from-upload"
+tidlly posts:create -c "Check out this image!" --image "url-from-upload"
 ```
 
 ## Tips & Tricks
@@ -196,10 +196,10 @@ tadween posts:create -c "Check out this image!" --image "url-from-upload"
 
 ```bash
 # Get just the post IDs
-tadween posts:list | jq '.[] | .id'
+tidlly posts:list | jq '.[] | .id'
 
 # Get integration names
-tadween integrations:list | jq '.[] | .provider'
+tidlly integrations:list | jq '.[] | .provider'
 ```
 
 ### Script Automation
@@ -209,7 +209,7 @@ tadween integrations:list | jq '.[] | .provider'
 # Create a batch of posts
 
 for hour in 09 12 15 18; do
-  tadween posts:create \
+  tidlly posts:create \
     -c "Automated post at ${hour}:00" \
     -s "2024-01-15T${hour}:00:00Z"
   echo "Created post for ${hour}:00"
@@ -220,10 +220,10 @@ done
 
 ```bash
 # Custom API endpoint (for self-hosted)
-export TADWEEN_API_URL=https://your-instance.com
+export TIDLLY_API_URL=https://your-instance.com
 
 # Use the CLI with custom endpoint
-tadween posts:list
+tidlly posts:list
 ```
 
 ## Troubleshooting
@@ -231,18 +231,18 @@ tadween posts:list
 ### API Key Not Set
 
 ```
-❌ Error: TADWEEN_API_KEY environment variable is required
+❌ Error: TIDLLY_API_KEY environment variable is required
 ```
 
 **Solution:** Set the environment variable:
 ```bash
-export TADWEEN_API_KEY=your_key
+export TIDLLY_API_KEY=your_key
 ```
 
 ### Command Not Found
 
 ```
-tadween: command not found
+tidlly: command not found
 ```
 
 **Solution:** Either:
@@ -268,12 +268,12 @@ tadween: command not found
 
 ```bash
 # General help
-tadween --help
+tidlly --help
 
 # Command-specific help
-tadween posts:create --help
-tadween posts:list --help
-tadween posts:delete --help
+tidlly posts:create --help
+tidlly posts:list --help
+tidlly posts:delete --help
 ```
 
 ## Next Steps

@@ -1,5 +1,5 @@
 {
-  "name": "tadween-cli-auth-server",
+  "name": "tidlly-cli-auth-server",
   "version": "1.0.0",
   "description": "Device flow auth server for Tidlly CLI",
   "main": "index.ts",
