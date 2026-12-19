@@ -45,7 +45,7 @@
     "name": "Xerk LLC",
     "url": "https://tidlly.com"
   },
-  "homepage": "https://github.com/tidlly/tidlly-agent/tree/tadween/plugins/dsh-tidlly#readme",
+  "homepage": "https://github.com/tidlly/tidlly-agent/tree/main/plugins/dsh-tidlly#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tidlly/tidlly-agent.git",

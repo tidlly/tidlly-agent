@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/dsh-tidlly)](https://www.npmjs.com/package/dsh-tidlly)
 
 **npm:** [`dsh-tidlly`](https://www.npmjs.com/package/dsh-tidlly) ·
-**source:** [tidlly/tidlly-agent](https://github.com/tidlly/tidlly-agent/tree/tadween/plugins/dsh-tidlly)
+**source:** [tidlly/tidlly-agent](https://github.com/tidlly/tidlly-agent/tree/main/plugins/dsh-tidlly)
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) plugin for
 [Tidlly](https://tidlly.com), the social media scheduler by Xerk LLC (based on the open-source Postiz). It connects the agent
