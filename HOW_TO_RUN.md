@@ -47,17 +47,14 @@ pnpm --filter tidlly start -- posts:list
 pnpm --filter tidlly start -- posts:create -c "Hello" -i "twitter-123"
 ```
 
-## Option 4: Use npm/npx (After Publishing) 🌐
-
-Once published to npm:
+## Option 4: Install from Source 🌐
 
 ```bash
-# Install globally
-npm install -g tidlly
-
-# Or use with npx (no install)
-npx tidlly --help
-npx tidlly posts:list
+git clone https://github.com/tidlly/tidlly-agent.git
+cd tidlly-agent
+npm install
+npm run build
+npm install -g .
 ```
 
 ## Quick Setup Guide
@@ -252,17 +249,6 @@ cd apps/cli
 pnpm run publish
 ```
 
-### Install from npm
-
-```bash
-# Global install
-npm install -g tidlly
-
-# Project-specific
-npm install tidlly
-npx tidlly --help
-```
-
 ## Summary of Methods
 
 | Method | Command | Use Case |
@@ -271,8 +257,7 @@ npx tidlly --help
 | **Direct Execution** | `./apps/cli/dist/index.js` | Same as above, slightly shorter |
 | **Global Link** | `tidlly` (after `pnpm link --global`) | **Recommended** for development |
 | **pnpm Filter** | `pnpm --filter tidlly start --` | From monorepo root |
-| **npm Global** | `tidlly` (after `npm i -g tidlly`) | After publishing to npm |
-| **npx** | `npx tidlly` | One-off usage without installing |
+| **From Source** | `tidlly` (after `npm install -g .` in the clone) | Everyday use |
 
 ## Recommended Setup
 

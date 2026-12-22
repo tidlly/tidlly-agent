@@ -45,7 +45,7 @@ This repo ships a [Cursor plugin](https://cursor.com/docs/reference/plugins) man
 
   then restart Cursor or run **Developer: Reload Window**.
 
-The plugin exposes the `tidlly` skill, which drives the `tidlly` CLI (the CLI handles media uploads, which is required for image/video posts). Make sure the CLI is installed (`npm install -g tidlly`) and authenticated (`tidlly auth:login` or `export TIDLLY_API_KEY=...`) before asking the agent to post.
+The plugin exposes the `tidlly` skill, which drives the `tidlly` CLI (the CLI handles media uploads, which is required for image/video posts). Make sure the CLI is installed ([install it from source](#installation)) and authenticated (`tidlly auth:login` or `export TIDLLY_API_KEY=...`) before asking the agent to post.
 
 ### Gemini CLI extension
 
@@ -55,7 +55,7 @@ This repo is a [Gemini CLI extension](https://geminicli.com/docs/extensions/) (`
 gemini extensions install https://github.com/tidlly/tidlly-agent
 ```
 
-It installs the `tidlly` skill and the hosted Tidlly MCP server (`https://app.tidlly.com/mcp-oauth-dynamic`). Gemini CLI opens a browser to sign in to Tidlly on first use; run `/mcp auth tidlly` to re-authenticate. The skill drives the `tidlly` CLI for media uploads, so install it with `npm install -g tidlly` for image or video posts.
+It installs the `tidlly` skill and the hosted Tidlly MCP server (`https://app.tidlly.com/mcp-oauth-dynamic`). Gemini CLI opens a browser to sign in to Tidlly on first use; run `/mcp auth tidlly` to re-authenticate. The skill drives the `tidlly` CLI for media uploads, so [install it from source](#installation) for image or video posts.
 
 ### Qwen Code
 
@@ -87,13 +87,19 @@ The Tidlly CLI provides a command-line interface to the Tidlly API, enabling dev
 
 ## Installation
 
-### From npm (Recommended)
+### From source
+
+Needs Node.js 18 or later.
 
 ```bash
-npm install -g tidlly
-# or
-pnpm install -g tidlly
+git clone https://github.com/tidlly/tidlly-agent.git
+cd tidlly-agent
+npm install
+npm run build
+npm install -g .
 ```
+
+The CLI is not on npm yet. Keep the cloned folder: the `tidlly` command runs from it.
 
 ---
 

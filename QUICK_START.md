@@ -31,14 +31,14 @@ pnpm link --global
 tidlly --help
 ```
 
-### From npm (Coming Soon)
+### From Source
 
 ```bash
-# Once published
-npm install -g tidlly
-
-# Or with pnpm
-pnpm add -g tidlly
+git clone https://github.com/tidlly/tidlly-agent.git
+cd tidlly-agent
+npm install
+npm run build
+npm install -g .
 ```
 
 ## Setup

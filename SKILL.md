@@ -8,12 +8,15 @@ metadata: {"openclaw":{"emoji":"🌎","requires":{"bins":[],"env":["TIDLLY_API_U
 ## Install Tidlly if it doesn't exist
 
 ```bash
-npm install -g tidlly
-# or
-pnpm install -g tidlly
+git clone https://github.com/tidlly/tidlly-agent.git
+cd tidlly-agent
+npm install
+npm run build
+npm install -g .
 ```
 
-npm release: https://www.npmjs.com/package/tidlly
+The CLI is not on npm. Don't install a package named `tidlly` from there. Keep the cloned folder: the `tidlly` command runs from it.
+
 tidlly cli github: https://github.com/tidlly/tidlly-agent
 official website: https://tidlly.com
 based on: Postiz CLI (https://github.com/gitroomhq/postiz-agent), AGPL-3.0
