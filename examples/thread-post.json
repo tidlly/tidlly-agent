@@ -19,7 +19,7 @@
           ]
         },
         {
-          "content": "Step 1: Install the CLI and set your API key\n\nexport TIDLLY_API_KEY=your_key\npnpm install -g tidlly (2/5)",
+          "content": "Step 1: Install the CLI from github.com/tidlly/tidlly-agent and set your API key\n\nexport TIDLLY_API_KEY=your_key (2/5)",
           "image": [
             {
               "id": "tutorial2",

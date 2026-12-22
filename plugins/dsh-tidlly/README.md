@@ -1,9 +1,6 @@
 # dsh-tidlly
 
-[![npm](https://img.shields.io/npm/v/dsh-tidlly)](https://www.npmjs.com/package/dsh-tidlly)
-
-**npm:** [`dsh-tidlly`](https://www.npmjs.com/package/dsh-tidlly) ·
-**source:** [tidlly/tidlly-agent](https://github.com/tidlly/tidlly-agent/tree/main/plugins/dsh-tidlly)
+**Source:** [tidlly/tidlly-agent](https://github.com/tidlly/tidlly-agent/tree/main/plugins/dsh-tidlly)
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) plugin for
 [Tidlly](https://tidlly.com), the social media scheduler by Xerk LLC (based on the open-source Postiz). It connects the agent
@@ -18,12 +15,6 @@ From the repository:
 
 ```bash
 dsh plugin --profile web add "github:tidlly/tidlly-agent#path:/plugins/dsh-tidlly"
-```
-
-Or from npm:
-
-```bash
-dsh plugin --profile web add dsh-tidlly
 ```
 
 Then give it a Tidlly API key. Copy it from **Tidlly → Settings → API & MCP**

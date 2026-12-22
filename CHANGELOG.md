@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - DeepSeek Harness bundle: patch file `tidlly.cordis.yml` with rows `tidlly` and `mcp-tidlly`.
 - Defaults point to the new hosts: API `https://app.tidlly.com/api`, MCP `https://app.tidlly.com`, `auth:login` server `https://cli-auth.tidlly.com`.
 - Links point to https://tidlly.com, https://app.tidlly.com and https://github.com/tidlly/tidlly-agent. The logo is the Tidlly mark.
+- Install instructions build the CLI from source, because `tidlly` and `dsh-tidlly` are not on npm.
 
 ### Compatibility
 
